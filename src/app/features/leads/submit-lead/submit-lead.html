@@ -1,0 +1,46 @@
+<h2>Submit Lead</h2>
+
+<form
+    [formGroup]="managerForm"
+    (ngSubmit)="submitLead()">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+
+            Select Manager
+
+        </label>
+
+        <select
+            class="form-select"
+            formControlName="managerId">
+
+            <option
+                value="0">
+
+                -- Select Manager --
+
+            </option>
+
+            <option
+                *ngFor="let manager of managers"
+                [value]="manager.id">
+
+                {{ manager.fullName }}
+
+            </option>
+
+        </select>
+
+    </div>
+
+    <button
+        type="submit"
+        class="btn btn-success">
+
+        Submit Lead
+
+    </button>
+
+</form>

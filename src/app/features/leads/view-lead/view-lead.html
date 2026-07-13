@@ -1,0 +1,79 @@
+<h2 class="mb-4">Lead Details</h2>
+
+<div *ngIf="lead">
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Company</th>
+            <td>{{ lead.companyName }}</td>
+        </tr>
+        <tr>
+            <th>Contact</th>
+            <td>{{ lead.contactName }}</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>{{ lead.email }}</td>
+        </tr>
+        <tr>
+            <th>Phone</th>
+            <td>{{ lead.phone }}</td>
+        </tr>
+        <tr>
+            <th>Requirement</th>
+            <td>{{ lead.requirement }}</td>
+        </tr>
+        <tr>
+            <th>Estimated Value</th>
+            <td>{{ lead.estimatedValue | currency:'INR' }}</td>
+        </tr>
+        <tr>
+            <th>Source</th>
+            <td>{{ lead.source }}</td>
+        </tr>
+        <tr>
+            <th>Region</th>
+            <td>{{ lead.region }}</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>{{ lead.status }}</td>
+        </tr>
+    </table>
+   <div
+    *ngIf="lead.managerComment"
+    class="alert"
+    [ngClass]="{
+        'alert-warning': lead.status === 'ModificationRequested',
+        'alert-danger': lead.status === 'Rejected'
+    }">
+
+    <h5>Manager Feedback</h5>
+
+    <p>{{ lead.managerComment }}</p>
+
+</div>
+
+    <div class="mt-3">
+        <button class="btn btn-secondary" routerLink="/employee/leads">
+            Back to My Leads
+        </button>
+    </div>
+<hr>
+
+<a
+    class="btn btn-secondary"
+    [routerLink]="[
+        '/audit',
+        'Lead',
+        lead!.id
+    ]">
+
+    View Audit History
+
+</a>
+</div>
+
+<div *ngIf="!lead" class="alert alert-warning">
+    Lead not found.
+</div>

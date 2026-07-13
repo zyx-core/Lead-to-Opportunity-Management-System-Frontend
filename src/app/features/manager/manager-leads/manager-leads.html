@@ -1,0 +1,26 @@
+<h2>Assigned Leads</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Company</th>
+            <th>Contact</th>
+            <th>Status</th>
+            <th>Estimated Value</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let lead of leads">
+            <td>{{lead.companyName}}</td>
+            <td>{{lead.contactName}}</td>
+            <td>{{lead.status}}</td>
+            <td>{{lead.estimatedValue | currency:'INR'}}</td>
+            <td>
+                <a class="btn btn-primary btn-sm" [routerLink]="['/manager/leads/view', lead.id]">
+                    View
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>

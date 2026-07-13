@@ -1,0 +1,96 @@
+<h2 class="mb-4">
+
+    Users
+
+</h2>
+
+<div class="mb-3">
+
+    <a
+        routerLink="/admin/users/create"
+        class="btn btn-success">
+
+        Create User
+
+    </a>
+
+</div>
+
+<table
+    class="table table-bordered table-hover"
+    *ngIf="users.length > 0">
+
+    <thead>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Email</th>
+
+            <th>Role</th>
+
+            <th>Region</th>
+
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr *ngFor="let user of users">
+
+            <td>
+
+                {{ user.firstName }} {{ user.lastName }}
+
+            </td>
+
+            <td>
+
+                {{ user.email }}
+
+            </td>
+
+            <td>
+
+                {{ user.role }}
+
+            </td>
+
+            <td>
+
+                {{ user.region }}
+
+            </td>
+
+            <td>
+
+                <a
+                    class="btn btn-primary btn-sm"
+                    [routerLink]="[
+                        '/admin/users/edit',
+                        user.id
+                    ]">
+
+                    Edit
+
+                </a>
+
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+<div
+    class="alert alert-info"
+    *ngIf="users.length === 0">
+
+    No users found.
+
+</div>

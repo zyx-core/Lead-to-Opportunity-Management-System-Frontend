@@ -1,0 +1,88 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h2>My Leads</h2>
+
+    <button
+    class="btn btn-primary"
+    [routerLink]="['/employee/leads/create']">
+
+    Create Lead
+
+</button>
+    
+
+</div>
+
+<table class="table table-striped table-hover">
+
+    <thead>
+
+        <tr>
+
+            <th>Company</th>
+
+            <th>Contact</th>
+
+            <th>Status</th>
+
+            <th>Estimated Value</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr *ngFor="let lead of leads">
+
+            <td>{{lead.companyName}}</td>
+
+            <td>{{lead.contactName}}</td>
+
+            <td>{{lead.status}}</td>
+
+            <td>{{lead.estimatedValue | currency:'INR'}}</td>
+
+            <td>
+
+               <a
+    class="btn btn-sm btn-info me-2"
+    [routerLink]="['/employee/leads/view', lead.id]">
+
+    View
+
+</a>
+
+                <a
+                  class="btn btn-sm btn-warning me-2"
+                  [routerLink]="['/employee/leads/edit',lead.id]">
+
+                Edit
+
+                </a>
+
+                <button
+    class="btn btn-sm btn-danger me-2"
+    (click)="deleteLead(lead.id)">
+
+    Delete
+
+</button>
+
+                <a
+class="btn btn-success"
+[routerLink]="['/employee/leads/submit',lead.id]">
+
+Submit
+
+</a>
+
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>

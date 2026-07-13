@@ -1,0 +1,77 @@
+<h2 class="mb-4">
+
+    Admin Dashboard
+
+</h2>
+
+<div class="mb-3">
+
+    <a
+        routerLink="/admin/users"
+        class="btn btn-primary">
+
+        Manage Users
+
+    </a>
+
+</div>
+
+<table class="table table-bordered table-hover">
+
+    <thead>
+
+        <tr>
+
+            <th>Lead ID</th>
+
+            <th>Company</th>
+
+            <th>Employee</th>
+
+            <th>Manager</th>
+
+            <th>Lead Status</th>
+
+            <th>Opportunity</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @for (item of pipeline; track item.leadId) {
+
+            <tr>
+
+                <td>{{ item.leadId }}</td>
+
+                <td>{{ item.companyName }}</td>
+
+                <td>{{ item.employeeName }}</td>
+
+                <td>{{ item.managerName }}</td>
+
+                <td>{{ item.leadStatus }}</td>
+
+                <td>{{ item.opportunityStage ?? '-' }}</td>
+
+            </tr>
+
+        } @empty {
+
+            <tr>
+
+                <td colspan="6" class="text-center">
+
+                    No records found.
+
+                </td>
+
+            </tr>
+
+        }
+
+    </tbody>
+
+</table>

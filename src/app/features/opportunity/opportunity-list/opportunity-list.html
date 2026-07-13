@@ -1,0 +1,81 @@
+<h2 class="mb-4">
+
+    Opportunities
+
+</h2>
+
+<table
+    class="table table-bordered table-hover"
+    *ngIf="opportunities.length > 0">
+
+    <thead>
+
+        <tr>
+
+            <th>Company</th>
+
+            <th>Stage</th>
+
+            <th>Estimated Value</th>
+
+            <th>Expected Closure</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr *ngFor="let opportunity of opportunities">
+
+            <td>
+
+                {{ opportunity.companyName }}
+
+            </td>
+
+            <td>
+
+                {{ opportunity.stage }}
+
+            </td>
+
+            <td>
+
+                {{ opportunity.estimatedValue | currency:'INR' }}
+
+            </td>
+
+            <td>
+
+                {{ opportunity.expectedClosureDate | date:'mediumDate' }}
+
+            </td>
+
+            <td>
+
+                <a
+                    class="btn btn-primary btn-sm"
+                    [routerLink]="['/manager/opportunities', opportunity.id]">
+
+                    View
+
+                </a>
+
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+<div
+    *ngIf="opportunities.length === 0"
+    class="alert alert-info">
+
+    No opportunities found.
+
+</div>

@@ -1,0 +1,77 @@
+<div class="container mt-4">
+
+    <h2>
+
+        Assign Manager
+
+    </h2>
+
+    <div class="card mt-4">
+
+        <div class="card-body">
+
+            <p>
+
+                <strong>
+
+                    Lead ID:
+
+                </strong>
+
+                {{ leadId }}
+
+            </p>
+
+            <form
+                [formGroup]="form"
+                (ngSubmit)="assignManager()">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Select Manager
+
+                    </label>
+
+                    <select
+                        class="form-select"
+                        formControlName="managerId">
+
+                        <option
+                            value="0">
+
+                            -- Select Manager --
+
+                        </option>
+
+                        @for (manager of managers; track manager.id) {
+
+                            <option
+                                [value]="manager.id">
+
+                                {{ manager.fullName }}
+
+                            </option>
+
+                        }
+
+                    </select>
+
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    type="submit">
+
+                    Assign Manager
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

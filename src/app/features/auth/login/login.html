@@ -1,0 +1,57 @@
+<div class="container mt-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-5">
+
+      <div class="card shadow">
+
+        <div class="card-body">
+
+          <h3 class="text-center mb-4">
+            Lead To Opportunity
+          </h3>
+
+          <form [formGroup]="loginForm">
+
+            <div class="mb-3">
+
+              <label>Email</label>
+
+              <input
+                type="email"
+                class="form-control"
+                formControlName="email">
+
+            </div>
+
+            <div class="mb-3">
+
+              <label>Password</label>
+
+              <input
+                type="password"
+                class="form-control"
+                formControlName="password">
+
+            </div>
+
+            <button
+              class="btn btn-primary w-100"
+              (click)="login()">
+
+              Login
+
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

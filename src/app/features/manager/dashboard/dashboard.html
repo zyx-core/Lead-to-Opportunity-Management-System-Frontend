@@ -1,0 +1,200 @@
+<h2 class="mb-4">
+
+    Manager Dashboard
+
+</h2>
+
+<div
+class="row"
+*ngIf="dashboard">
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-warning">
+
+            <div class="card-body">
+
+                <h5>
+
+                    Pending Reviews
+
+                </h5>
+
+                <h2>
+
+                    {{dashboard.pendingReviews}}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-success text-white">
+
+            <div class="card-body">
+
+                <h5>
+
+                    Approved
+
+                </h5>
+
+                <h2>
+
+                    {{dashboard.approvedLeads}}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-danger text-white">
+
+            <div class="card-body">
+
+                <h5>
+
+                    Rejected
+
+                </h5>
+
+                <h2>
+
+                    {{dashboard.rejectedLeads}}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-info text-white">
+
+            <div class="card-body">
+
+                <h5>
+
+                    Modification Requested
+
+                </h5>
+
+                <h2>
+
+                    {{dashboard.modificationRequested}}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <h5>
+
+                    Open Opportunities
+
+                </h5>
+
+                <h2>
+
+                    {{dashboard.openOpportunities}}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card border-success">
+
+            <div class="card-body">
+
+                <h5>
+
+                    Won Deals
+
+                </h5>
+
+                <h2>
+
+                    {{dashboard.wonDeals}}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card border-danger">
+
+            <div class="card-body">
+
+                <h5>
+
+                    Lost Deals
+
+                </h5>
+
+                <h2>
+
+                    {{dashboard.lostDeals}}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div><div class="mt-4">
+
+    <a
+        class="btn btn-primary"
+        routerLink="/manager/leads">
+
+        View Assigned Leads
+
+    </a>
+
+</div>
+<div class="mt-4">
+
+    <a
+        routerLink="/manager/opportunities"
+        class="btn btn-primary">
+
+        View Opportunities
+
+    </a>
+
+</div>

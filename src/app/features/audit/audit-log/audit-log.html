@@ -1,0 +1,83 @@
+<h2 class="mb-4">
+
+    Audit History
+
+</h2>
+
+<table
+    class="table table-bordered table-hover"
+    *ngIf="logs.length > 0">
+
+    <thead>
+
+        <tr>
+
+            <th>Date</th>
+
+            <th>Actor</th>
+
+            <th>Action</th>
+
+            <th>From</th>
+
+            <th>To</th>
+
+            <th>Comment</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr *ngFor="let log of logs">
+
+            <td>
+
+                {{ log.timestamp | date:'medium' }}
+
+            </td>
+
+            <td>
+
+                {{ log.actorName }}
+
+            </td>
+
+            <td>
+
+                {{ log.action }}
+
+            </td>
+
+            <td>
+
+                {{ log.fromStatus || '-' }}
+
+            </td>
+
+            <td>
+
+                {{ log.toStatus || '-' }}
+
+            </td>
+
+            <td>
+
+                {{ log.comment || '-' }}
+
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+<div
+    class="alert alert-info"
+    *ngIf="logs.length === 0">
+
+    No audit records found.
+
+</div>
