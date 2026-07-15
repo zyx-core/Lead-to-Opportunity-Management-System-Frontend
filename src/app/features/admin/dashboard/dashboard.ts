@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { AdminService } from '../../../core/services/admin.service';
 import { Pipeline } from '../../../shared/models/admin/pipeline.model';
+import { ManagerWorkload } from '../../../shared/models/dashboard/manager-workload.model';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -20,22 +21,57 @@ export class AdminDashboardComponent implements OnInit {
     private adminService = inject(AdminService);
 
     pipeline: Pipeline[] = [];
+    workload: ManagerWorkload[] = [];
+
+    // Pagination
+    currentPage = 1;
+    pageSize = 5;
+    totalCount = 0;
+    totalPages = 1;
+    pageNumbers: number[] = [];
 
     ngOnInit(): void {
-
         this.loadPipeline();
-
+        this.loadWorkload();
     }
 
     loadPipeline(): void {
+        this.adminService
+            .getPipeline(this.currentPage, this.pageSize)
+            .subscribe({
+                next: data => {
+                    this.pipeline = data.items;
+                    this.totalCount = data.totalCount;
+                    this.totalPages = Math.ceil(this.totalCount / this.pageSize);
+                    this.pageNumbers = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+                },
+                error: err => {
+                    console.error(err);
+                }
+            });
+    }
+
+    setPage(page: number): void {
+        if (page < 1 || page > this.totalPages) {
+            return;
+        }
+        this.currentPage = page;
+        this.loadPipeline();
+    }
+
+    min(a: number, b: number): number {
+        return Math.min(a, b);
+    }
+
+    loadWorkload(): void {
 
         this.adminService
-            .getPipeline()
+            .getManagerWorkload()
             .subscribe({
 
                 next: data => {
 
-                    this.pipeline = data;
+                    this.workload = data;
 
                 },
 

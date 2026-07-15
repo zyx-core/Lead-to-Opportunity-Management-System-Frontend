@@ -59,4 +59,12 @@ markLost(id: number): Observable<void> {
 
 }
 
+getMyOpportunities(): Observable<Opportunity[]> {
+
+    return this.http.get<Opportunity[]>(
+        `${this.apiUrl}/my`
+    );
+
+}
+
 }

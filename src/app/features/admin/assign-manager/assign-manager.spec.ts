@@ -1,17 +1,21 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AssignManager } from './assign-manager';
+import { AssignManagerComponent } from './assign-manager';
 
-describe('AssignManager', () => {
-  let component: AssignManager;
-  let fixture: ComponentFixture<AssignManager>;
+describe('AssignManagerComponent', () => {
+  let component: AssignManagerComponent;
+  let fixture: ComponentFixture<AssignManagerComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AssignManager],
+      imports: [AssignManagerComponent],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AssignManager);
+    fixture = TestBed.createComponent(AssignManagerComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

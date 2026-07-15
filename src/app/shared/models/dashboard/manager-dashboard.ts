@@ -1,3 +1,8 @@
+export interface OpportunityStageCount {
+    stage: string;
+    count: number;
+}
+
 export interface ManagerDashboard {
 
     pendingReviews: number;
@@ -13,5 +18,13 @@ export interface ManagerDashboard {
     wonDeals: number;
 
     lostDeals: number;
+
+    totalSubmitted: number;
+
+    convertedLeads: number;
+
+    totalPipelineValue: number;
+
+    opportunitiesByStage: OpportunityStageCount[];
 
 }

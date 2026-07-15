@@ -1,16 +1,18 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
-import { LeadService } from '../../../core/services/lead';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
+import { LeadService } from '../../../core/services/lead';
+import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
   selector: 'app-edit-lead',
   standalone: true,
   imports: [
     CommonModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    RouterLink
   ],
   templateUrl: './edit-lead.html',
   styleUrl: './edit-lead.scss'
@@ -20,37 +22,35 @@ export class EditLeadComponent implements OnInit {
   private router = inject(Router);
   private leadService = inject(LeadService);
   private fb = inject(FormBuilder);
+  private toastService = inject(ToastService);
 
-  // Track the ID of the current lead being edited
   private leadId!: number;
+  isLoading = false;
 
-  // Step 4: Reusing the exact layout structure from Create Lead
   leadForm = this.fb.group({
     companyName: ['', Validators.required],
     contactName: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     phone: ['', Validators.required],
     requirement: ['', Validators.required],
-    estimatedValue: [0, [Validators.required, Validators.min(0)]],
+    estimatedValue: [0, [Validators.required, Validators.min(1)]],
     source: ['', Validators.required],
     region: ['', Validators.required]
   });
 
-  // Step 5: Read route parameter on initialization
   ngOnInit(): void {
+    
     this.leadId = Number(this.route.snapshot.paramMap.get('id'));
     if (this.leadId) {
       this.loadLead(this.leadId);
     }
   }
 
-  // Step 6: Fetch lead data and inject it into the reactive form controls
   loadLead(id: number): void {
-    console.log("Loading lead with id :",id)
+    
     this.leadService.getLead(id).subscribe({
       next: (lead) => {
-
-         console.log('Lead:', lead);
+        this.isLoading = true;
         this.leadForm.patchValue({
           companyName: lead.companyName,
           contactName: lead.contactName,
@@ -60,22 +60,26 @@ export class EditLeadComponent implements OnInit {
           estimatedValue: lead.estimatedValue,
           source: lead.source,
           region: lead.region
-        });
+        }); 
+        this.isLoading = false;
       },
       error: (err) => {
+        this.isLoading=false;
         console.error('Failed to load lead details:', err);
+        this.toastService.error('Failed to load lead details');
       }
     });
+    this.isLoading=false;
   }
 
-  // Step 7: Handle form submission via HTTP PUT
   updateLead(): void {
     if (this.leadForm.invalid) {
       this.leadForm.markAllAsTouched();
+      this.toastService.warning('Please fill in all required fields correctly');
       return;
     }
 
-    // Ensure type safety across fields for backend binding
+    this.isLoading = true;
     const request = {
       companyName: this.leadForm.value.companyName!,
       contactName: this.leadForm.value.contactName!,
@@ -89,10 +93,14 @@ export class EditLeadComponent implements OnInit {
 
     this.leadService.updateLead(this.leadId, request).subscribe({
       next: () => {
+        this.isLoading = false;
+        this.toastService.success('Lead updated successfully');
         this.router.navigate(['/employee/leads']);
       },
       error: (err) => {
+        this.isLoading = false;
         console.error('Failed to update lead:', err);
+        this.toastService.error('Failed to update lead details. Please try again.');
       }
     });
   }

@@ -4,6 +4,8 @@ import { roleGuard } from './core/guards/role-guard';
 
 
 import { Login } from './features/auth/login/login';
+import { Register } from './features/auth/register/register';
+import { MainLayout } from './layouts/main-layout/main-layout';
 import { EmployeeDashboardComponent } from './features/dashboard/employee-dashboard/employee-dashboard';
 import { MyLeadsComponent } from './features/leads/my-leads/my-leads';
 import { CreateLeadComponent } from './features/leads/create-lead/create-lead';
@@ -16,12 +18,13 @@ import { ViewLeadComponent } from './features/leads/view-lead/view-lead';
 import { ViewLead } from './features/manager/view-lead/view-lead';
 import { OpportunityListComponent } from './features/opportunity/opportunity-list/opportunity-list';
 import { ViewOpportunityComponent } from './features/opportunity/view-opportunity/view-opportunity';
+import { MyOpportunitiesComponent } from './features/opportunity/my-opportunities/my-opportunities';
 import { AdminDashboardComponent } from './features/admin/dashboard/dashboard';
 import { UserListComponent } from './features/admin/users/user-list/user-list';
 import { CreateUserComponent } from './features/admin/users/create-user/create-user';
 import { EditUserComponent } from './features/admin/users/edit-user/edit-user';
 import { AuditLogComponent } from './features/audit/audit-log/audit-log';
-;
+import { AssignManagerComponent } from './features/admin/assign-manager/assign-manager';
 
 export const routes: Routes = [
 
@@ -34,124 +37,123 @@ export const routes: Routes = [
     path: 'login',
     component: Login
   },
-
   {
-    path: 'employee/dashboard',
-    component: EmployeeDashboardComponent,
-    canActivate: [authGuard, roleGuard],
-    data: { role: 'Employee' }
+    path: 'register',
+    component: Register
   },
   {
-    path: 'employee/leads',
-    component: MyLeadsComponent,
-    canActivate: [authGuard, roleGuard],
-    data: { role: 'Employee' }
+    path: '',
+    component: MainLayout,
+    canActivate: [authGuard],
+    children: [
+      {
+        path: 'employee/dashboard',
+        component: EmployeeDashboardComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Employee' }
+      },
+      {
+        path: 'employee/leads',
+        component: MyLeadsComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Employee' }
+      },
+      {
+        path: 'employee/leads/create',
+        component: CreateLeadComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Employee' }
+      },
+      {
+        path: 'employee/leads/view/:id',
+        component: ViewLeadComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Employee' }
+      },
+      {
+        path: 'employee/leads/edit/:id',
+        component: EditLeadComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Employee' }
+      },
+      {
+        path: 'employee/opportunities',
+        component: MyOpportunitiesComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Employee' }
+      },
+      {
+        path: 'employee/leads/submit/:id',
+        component: SubmitLeadComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Employee' }
+      },
+      {
+        path: 'manager/dashboard',
+        component: ManagerDashboardComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Manager' }
+      },
+      {
+        path: 'manager/leads',
+        component: ManagerLeadsComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Manager' }
+      },
+      {
+        path: 'manager/leads/view/:id',
+        component: ViewLead,
+        canActivate: [roleGuard],
+        data: { role: 'Manager' }
+      },
+      {
+        path: 'manager/opportunities/:id',
+        component: ViewOpportunityComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Manager' }
+      },
+      {
+        path: 'admin/users',
+        component: UserListComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Admin' }
+      },
+      {
+        path: 'manager/opportunities',
+        component: OpportunityListComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Manager' }
+      },
+      {
+        path: 'admin/dashboard',
+        component: AdminDashboardComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Admin' }
+      },
+      {
+        path: 'admin/dashboard/assign/manager',
+        component:AssignManagerComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Admin'}
+      },
+      {
+        path: 'admin/users/create',
+        component: CreateUserComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Admin' }
+      },
+      {
+        path: 'admin/users/edit/:id',
+        component: EditUserComponent,
+        canActivate: [roleGuard],
+        data: { role: 'Admin' }
+      },
+      {
+        path: 'audit/:entityType/:entityId',
+        component: AuditLogComponent
+      }
+    ]
   },
-  {
-    path: 'employee/leads/create',
-    component: CreateLeadComponent,
-    canActivate: [authGuard, roleGuard],
-    data: { role: 'Employee' }
-  },
-  {
-    path: 'employee/leads/view/:id',
-    component: ViewLeadComponent,
-    canActivate: [authGuard, roleGuard],
-    data: { role: 'Employee' }
-  },
-  {
-    path: 'employee/leads/edit/:id',
-    component: EditLeadComponent,
-    canActivate: [authGuard, roleGuard],
-    data: { role: 'Employee' }
-  },
-  {
-    path: 'employee/leads/submit/:id',
-    component: SubmitLeadComponent,
-    canActivate: [authGuard, roleGuard],
-    data: { role: 'Employee' }
-  },
-
-  
-  {
-    path: 'manager/dashboard',
-    component: ManagerDashboardComponent,
-    canActivate: [authGuard, roleGuard],
-    data: { role: 'Manager' }
-  },
-  {
-    path: 'manager/leads',
-    component: ManagerLeadsComponent,
-    canActivate: [authGuard, roleGuard],
-    data: { role: 'Manager' }
-  },
-
-  {
-    path:'manager/leads/view/:id',
-    component:ViewLead,
-    canActivate:[authGuard,roleGuard],
-    data:{
-        role:'Manager'
-    }
-},
-
-
-  
-
-  {
-    path:'manager/opportunities/:id',
-    component: ViewOpportunityComponent,
-    canActivate:[authGuard,roleGuard],
-    data:{
-        role:'Manager'
-    }
-},
-{
-    path:'admin/users',
-    component:UserListComponent,
-    canActivate:[authGuard,roleGuard],
-    data:{
-        role:'Admin'
-    }
-},
-{
-    path: 'manager/opportunities',
-    component: OpportunityListComponent,
-    canActivate: [authGuard, roleGuard],
-    data: {
-        role: 'Manager'
-    }
-},
-{
-    path:'admin/dashboard',
-    component:AdminDashboardComponent,
-    canActivate:[authGuard,roleGuard],
-    data:{
-        role:'Admin'
-    }
-},
-{
-    path:'admin/users/create',
-    component:CreateUserComponent,
-    canActivate:[authGuard,roleGuard],
-    data:{
-        role:'Admin'
-    }
-},
-{
-    path:'admin/users/edit/:id',
-    component:EditUserComponent,
-    canActivate:[authGuard,roleGuard],
-    data:{
-        role:'Admin'
-    }
-},
-{
-    path:'audit/:entityType/:entityId',
-    component:AuditLogComponent,
-    canActivate:[authGuard],
-},
- 
   {
     path: '**',
     redirectTo: 'login'

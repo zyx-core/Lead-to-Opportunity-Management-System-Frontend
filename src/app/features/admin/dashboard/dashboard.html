@@ -1,77 +1,141 @@
-<h2 class="mb-4">
-
-    Admin Dashboard
-
-</h2>
-
-<div class="mb-3">
-
-    <a
-        routerLink="/admin/users"
-        class="btn btn-primary">
-
-        Manage Users
-
-    </a>
-
+<div class="mb-4">
+  <h1 class="page-title mb-1">Admin Dashboard</h1>
+  <p class="text-muted small">Welcome back. Maintain system access, audit logs, and monitor organizational sales pipeline.</p>
 </div>
 
-<table class="table table-bordered table-hover">
+<!-- Standard Columnar Row for Quick Links -->
+<div class="row g-4 mb-4">
+  <!-- Manage Users Tile -->
+  <div class="col-12 col-md-6">
+    <a class="quick-access-tile text-start justify-content-start flex-row gap-3 py-3 h-100" routerLink="/admin/users">
+      <div class="quick-access-icon-wrapper bg-light text-muted border mb-0">
+        <i class="bi bi-people"></i>
+      </div>
+      <div>
+        <div class="fw-bold text-dark">Manage Users</div>
+        <div class="text-muted small">Configure user accounts and system roles</div>
+      </div>
+    </a>
+  </div>
 
-    <thead>
+    <div class="col-12 col-md-6">
+    <a class="quick-access-tile text-start justify-content-start flex-row gap-3 py-3 h-100" routerLink="/admin/dashboard/assign/manager">
+      <div class="quick-access-icon-wrapper bg-light text-muted border mb-0">
+        <i class="bi bi-people"></i>
+      </div>
+      <div>
+        <div class="fw-bold text-dark">Reassign Manager</div>
+        <div class="text-muted small">Reassign the managers for Lead</div>
+      </div>
+    </a>
+  </div>
 
-        <tr>
+  <!-- Full Pipeline Status -->
+  <div class="col-12 col-md-6">
+    <div class="premium-card p-3 d-flex align-items-center gap-3 h-100">
+      <div class="quick-access-icon-wrapper bg-light text-muted border mb-0">
+        <i class="bi bi-graph-up-arrow"></i>
+      </div>
+      <div>
+        <div class="text-muted small">Pipeline Total Items</div>
+        <div class="fw-bold text-success" style="font-size: 1.5rem;">{{ pipeline.length }}</div>
+      </div>
+    </div>
+  </div>
+</div>
 
-            <th>Lead ID</th>
-
-            <th>Company</th>
-
-            <th>Employee</th>
-
-            <th>Manager</th>
-
-            <th>Lead Status</th>
-
-            <th>Opportunity</th>
-
-        </tr>
-
-    </thead>
-
-    <tbody>
-
-        @for (item of pipeline; track item.leadId) {
-
+<div class="row">
+  <!-- Full Pipeline Section -->
+  <div class="col-12 col-xl-8 mb-4">
+    <div class="premium-card p-4">
+      <h5 class="section-heading mb-3" style="font-size: 0.95rem;"><i class="bi bi-grid-3x3-gap-fill me-2 text-primary"></i>Full Sales Pipeline</h5>
+      <div class="table-responsive">
+        <table class="table-modern">
+          <thead>
             <tr>
-
-                <td>{{ item.leadId }}</td>
-
-                <td>{{ item.companyName }}</td>
-
-                <td>{{ item.employeeName }}</td>
-
-                <td>{{ item.managerName }}</td>
-
-                <td>{{ item.leadStatus }}</td>
-
-                <td>{{ item.opportunityStage ?? '-' }}</td>
-
+              <th>Lead ID</th>
+              <th>Company</th>
+              <th>Employee</th>
+              <th>Manager</th>
+              <th>Lead Status</th>
+              <th>Opportunity Stage</th>
             </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of pipeline">
+              <td class="fw-medium">#{{ item.leadId }}</td>
+              <td class="fw-bold text-primary">{{ item.companyName }}</td>
+              <td>{{ item.employeeName }}</td>
+              <td>{{ item.managerName }}</td>
+              <td>
+                <span class="badge-custom" [ngClass]="{
+                  'badge-draft': item.leadStatus === 'Draft',
+                  'badge-review': item.leadStatus === 'UnderReview',
+                  'badge-approved': item.leadStatus === 'Approved' || item.leadStatus === 'Converted',
+                  'badge-rejected': item.leadStatus === 'Rejected',
+                  'badge-mod-req': item.leadStatus === 'ModificationRequested'
+                }">
+                  {{ item.leadStatus }}
+                </span>
+              </td>
+              <td>
+                <span class="badge bg-light text-dark font-label-sm border" style="font-size: 0.75rem;">
+                  {{ item.opportunityStage ?? 'Not Opportunity' }}
+                </span>
+              </td>
+            </tr>
+            <tr *ngIf="pipeline.length === 0">
+              <td colspan="6" class="text-center py-4 text-muted">No records found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <!-- Pagination Controls -->
+      <div class="d-flex justify-content-between align-items-center mt-3" *ngIf="totalCount > 0">
+        <div class="text-muted small">
+          Showing {{ (currentPage - 1) * pageSize + 1 }} to {{ min(currentPage * pageSize, totalCount) }} of {{ totalCount }} items
+        </div>
+        <nav aria-label="Pipeline Pagination">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item" [class.disabled]="currentPage === 1">
+              <a class="page-link cursor-pointer" (click)="setPage(currentPage - 1)">Previous</a>
+            </li>
+            <li class="page-item" *ngFor="let page of pageNumbers" [class.active]="currentPage === page">
+              <a class="page-link cursor-pointer" (click)="setPage(page)">{{ page }}</a>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage === totalPages">
+              <a class="page-link cursor-pointer" (click)="setPage(currentPage + 1)">Next</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
 
-        } @empty {
-
+  <!-- Manager Workload Section -->
+  <div class="col-12 col-xl-4 mb-4">
+    <div class="premium-card p-4">
+      <h5 class="section-heading mb-3" style="font-size: 0.95rem;"><i class="bi bi-person-workspace me-2 text-warning"></i>Manager Workload</h5>
+      <div class="table-responsive" *ngIf="workload.length > 0">
+        <table class="table-modern">
+          <thead>
             <tr>
-
-                <td colspan="6" class="text-center">
-
-                    No records found.
-
-                </td>
-
+              <th>Manager</th>
+              <th class="text-end">Pending Reviews</th>
             </tr>
-
-        }
-
-    </tbody>
-
-</table>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of workload">
+              <td class="fw-medium">{{ item.managerName }}</td>
+              <td class="text-end fw-bold text-warning">{{ item.pendingReviews }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-info py-2 px-3 mt-2 small" *ngIf="workload.length === 0">
+        <i class="bi bi-info-circle me-1"></i>No pending reviews assigned to any manager.
+      </div>
+    </div>
+  </div>
+</div>

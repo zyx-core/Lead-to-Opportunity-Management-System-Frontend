@@ -1,200 +1,166 @@
-<h2 class="mb-4">
 
-    Manager Dashboard
-
-</h2>
-
-<div
-class="row"
-*ngIf="dashboard">
-
-    <div class="col-md-3 mb-3">
-
-        <div class="card bg-warning">
-
-            <div class="card-body">
-
-                <h5>
-
-                    Pending Reviews
-
-                </h5>
-
-                <h2>
-
-                    {{dashboard.pendingReviews}}
-
-                </h2>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-3 mb-3">
-
-        <div class="card bg-success text-white">
-
-            <div class="card-body">
-
-                <h5>
-
-                    Approved
-
-                </h5>
-
-                <h2>
-
-                    {{dashboard.approvedLeads}}
-
-                </h2>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-3 mb-3">
-
-        <div class="card bg-danger text-white">
-
-            <div class="card-body">
-
-                <h5>
-
-                    Rejected
-
-                </h5>
-
-                <h2>
-
-                    {{dashboard.rejectedLeads}}
-
-                </h2>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-3 mb-3">
-
-        <div class="card bg-info text-white">
-
-            <div class="card-body">
-
-                <h5>
-
-                    Modification Requested
-
-                </h5>
-
-                <h2>
-
-                    {{dashboard.modificationRequested}}
-
-                </h2>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-4 mb-3">
-
-        <div class="card">
-
-            <div class="card-body">
-
-                <h5>
-
-                    Open Opportunities
-
-                </h5>
-
-                <h2>
-
-                    {{dashboard.openOpportunities}}
-
-                </h2>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-4 mb-3">
-
-        <div class="card border-success">
-
-            <div class="card-body">
-
-                <h5>
-
-                    Won Deals
-
-                </h5>
-
-                <h2>
-
-                    {{dashboard.wonDeals}}
-
-                </h2>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-4 mb-3">
-
-        <div class="card border-danger">
-
-            <div class="card-body">
-
-                <h5>
-
-                    Lost Deals
-
-                </h5>
-
-                <h2>
-
-                    {{dashboard.lostDeals}}
-
-                </h2>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div><div class="mt-4">
-
-    <a
-        class="btn btn-primary"
-        routerLink="/manager/leads">
-
-        View Assigned Leads
-
-    </a>
-
+<div *ngIf="isloading" class="d-flex justify-content-center align-items-center vh-100">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-3">Loading dashboard...</p>
 </div>
-<div class="mt-4">
 
-    <a
-        routerLink="/manager/opportunities"
-        class="btn btn-primary">
+<div *ngIf="!isloading">
+<div class="mb-4">
+  <h1 class="page-title mb-1">Manager Dashboard</h1>
+  <p class="text-muted small">Welcome back. Review and manage your team's sales pipeline performance.</p>
+</div>
 
-        View Opportunities
+<div class="row" *ngIf="dashboard">
+  <!-- Standard Columnar Row 1: Lead Review Metrics -->
+  <div class="col-12 mb-4">
+    <div class="row g-4">
+      <!-- Pending Reviews Card -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="premium-card p-4 d-flex flex-column justify-content-between h-100" style="border-top: 4px solid var(--muted-blue-gray) !important;">
+          <div>
+            <h5 class="section-heading mb-1" style="font-size: 0.95rem; color: var(--muted-blue-gray);">Pending Reviews</h5>
+            <span class="text-muted small">Needs approval or action</span>
+          </div>
+          <h2 class="fw-bold mt-3 mb-0" style="font-size: 2.2rem; color: var(--darkest-navy);">{{dashboard.pendingReviews}}</h2>
+        </div>
+      </div>
 
-    </a>
+      <!-- Approved Leads Card -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="premium-card p-4 d-flex flex-column justify-content-between h-100" style="border-top: 4px solid var(--deep-navy) !important;">
+          <div>
+            <h5 class="section-heading mb-1" style="font-size: 0.95rem; color: var(--deep-navy);">Approved Leads</h5>
+            <span class="text-muted small">Successfully validated</span>
+          </div>
+          <h2 class="fw-bold mt-3 mb-0" style="font-size: 2.2rem; color: var(--darkest-navy);">{{dashboard.approvedLeads}}</h2>
+        </div>
+      </div>
 
+      <!-- Rejected Leads Card -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="premium-card p-4 d-flex flex-column justify-content-between h-100" style="border-top: 4px solid var(--darkest-navy) !important;">
+          <div>
+            <h5 class="section-heading mb-1" style="font-size: 0.95rem; color: var(--darkest-navy);">Rejected Leads</h5>
+            <span class="text-muted small">Permanently discarded</span>
+          </div>
+          <h2 class="fw-bold mt-3 mb-0" style="font-size: 2.2rem; color: var(--darkest-navy);">{{dashboard.rejectedLeads}}</h2>
+        </div>
+      </div>
+
+      <!-- Modification Requested Card -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="premium-card p-4 d-flex flex-column justify-content-between h-100" style="border-top: 4px solid var(--light-blue-gray) !important;">
+          <div>
+            <h5 class="section-heading mb-1" style="font-size: 0.95rem; color: var(--muted-blue-gray);">Returned to Employee</h5>
+            <span class="text-muted small">Returned for revisions</span>
+          </div>
+          <h2 class="fw-bold mt-3 mb-0" style="font-size: 2.2rem; color: var(--darkest-navy);">{{dashboard.modificationRequested}}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standard Columnar Row 2: Deal Performance -->
+  <div class="col-12 mb-4">
+    <div class="row g-4">
+      <!-- Open Opportunities -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="premium-card p-4 d-flex justify-content-between align-items-center h-100">
+          <div>
+            <h5 class="section-heading mb-1" style="font-size: 0.95rem; color: var(--muted-blue-gray);">Open Opportunities</h5>
+            <h2 class="fw-bold mt-2 mb-0" style="font-size: 2rem; color: var(--darkest-navy);">{{dashboard.openOpportunities}}</h2>
+          </div>
+          <i class="bi bi-folder text-muted fs-1 opacity-20"></i>
+        </div>
+      </div>
+
+      <!-- Won Deals -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="premium-card p-4 d-flex justify-content-between align-items-center h-100">
+          <div>
+            <h5 class="section-heading mb-1" style="font-size: 0.95rem; color: var(--deep-navy);">Won Deals</h5>
+            <h2 class="fw-bold mt-2 mb-0" style="font-size: 2rem; color: var(--darkest-navy);">{{dashboard.wonDeals}}</h2>
+          </div>
+          <i class="bi bi-trophy text-muted fs-1 opacity-20"></i>
+        </div>
+      </div>
+
+      <!-- Lost Deals -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="premium-card p-4 d-flex justify-content-between align-items-center h-100">
+          <div>
+            <h5 class="section-heading mb-1" style="font-size: 0.95rem; color: var(--muted-blue-gray);">Lost Deals</h5>
+            <h2 class="fw-bold mt-2 mb-0" style="font-size: 2rem; color: var(--darkest-navy);">{{dashboard.lostDeals}}</h2>
+          </div>
+          <i class="bi bi-x-circle text-muted fs-1 opacity-20"></i>
+        </div>
+      </div>
+
+      <!-- Pipeline Value -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="premium-card p-4 text-white d-flex justify-content-between align-items-center h-100" style="background-color: var(--darkest-navy) !important; border-color: var(--darkest-navy) !important;">
+          <div>
+            <h5 class="section-heading text-white-50 mb-1" style="font-size: 0.95rem; color: var(--light-blue-gray) !important;">Total Pipeline Value</h5>
+            <h2 class="fw-bold mt-2 mb-0" style="font-size: 1.6rem; color: var(--off-white) !important;">{{ dashboard.totalPipelineValue | currency:'INR':'symbol':'1.0-0' }}</h2>
+          </div>
+          <i class="bi bi-cash-stack text-white-50 fs-1 opacity-20"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Opportunities by Stage Table -->
+  <div class="col-12 col-lg-8 mb-4">
+    <div class="premium-card p-4 h-100">
+      <h5 class="section-heading mb-3" style="font-size: 0.95rem; color: var(--darkest-navy);"><i class="bi bi-bar-chart-steps me-2"></i>Opportunities by Pipeline Stage</h5>
+      <div class="table-responsive">
+        <table class="table-modern">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th class="text-end">Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of dashboard.opportunitiesByStage">
+              <td class="fw-medium">{{ item.stage }}</td>
+              <td class="text-end fw-bold text-primary">{{ item.count }}</td>
+            </tr>
+            <tr *ngIf="dashboard.opportunitiesByStage.length === 0">
+              <td colspan="2" class="text-center py-4 text-muted">No opportunities yet in the pipeline.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Access Section -->
+  <div class="col-12 col-lg-4 mb-4">
+    <div class="premium-card p-4 h-100">
+      <h5 class="section-heading mb-3" style="font-size: 0.95rem; color: var(--darkest-navy);"><i class="bi bi-compass me-2"></i>Quick Actions</h5>
+      <div class="d-flex flex-column gap-3">
+        <a class="quick-access-tile text-start justify-content-start flex-row gap-3 py-3" routerLink="/manager/leads">
+          <div class="quick-access-icon-wrapper bg-light text-muted border mb-0">
+            <i class="bi bi-clipboard-check"></i>
+          </div>
+          <div>
+            <div class="fw-bold text-dark">Assigned Leads</div>
+            <div class="text-muted small">Approve, reject, or return leads</div>
+          </div>
+        </a>
+
+        <a class="quick-access-tile text-start justify-content-start flex-row gap-3 py-3" routerLink="/manager/opportunities">
+          <div class="quick-access-icon-wrapper bg-light text-muted border mb-0">
+            <i class="bi bi-handshake"></i>
+          </div>
+          <div>
+            <div class="fw-bold text-dark">Opportunities</div>
+            <div class="text-muted small">Manage ongoing deals</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
 </div>

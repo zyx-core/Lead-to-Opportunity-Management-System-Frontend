@@ -25,13 +25,14 @@ export class ViewLeadComponent implements OnInit {
   private leadService = inject(LeadService);
 
   lead?: Lead;
-
+isloading = false;
   ngOnInit(): void {
 
     const id = Number(
       this.route.snapshot.paramMap.get('id')
     );
-
+    
+    this.isloading = true;
     this.leadService
       .getLead(id)
       .subscribe({
@@ -45,10 +46,12 @@ export class ViewLeadComponent implements OnInit {
         error: (err) => {
 
           console.error(err);
+          this.isloading = false;
 
         }
 
       });
+      this.isloading = false;
 
   }
 

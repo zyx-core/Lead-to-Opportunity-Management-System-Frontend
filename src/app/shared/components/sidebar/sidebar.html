@@ -1,41 +1,52 @@
-<div class="bg-dark text-white p-3 vh-100" style="width:250px;">
+<div class="sidebar-container h-100">
+  <div class="sidebar-header d-flex align-items-center gap-2">
+    <i class="bi bi-building text-white-50"></i>
+    <span>Lead-to-Opportunity</span>
+  </div>
 
-    <h4 class="mb-4">
-        CRM
-    </h4>
+  <div class="sidebar-nav">
+    <!-- Employee Links -->
+    <ng-container *ngIf="getRole() === 'Employee'">
+      <a class="sidebar-nav-link" routerLink="/employee/dashboard" routerLinkActive="active">
+        <i class="bi bi-columns-gap"></i>
+        <span>Dashboard</span>
+      </a>
+      <a class="sidebar-nav-link" routerLink="/employee/leads" routerLinkActive="active">
+        <i class="bi bi-briefcase"></i>
+        <span>My Leads</span>
+      </a>
+      <a class="sidebar-nav-link" routerLink="/employee/opportunities" routerLinkActive="active">
+        <i class="bi bi-handshake"></i>
+        <span>My Opportunities</span>
+      </a>
+    </ng-container>
 
-    <ul class="nav flex-column">
+    <!-- Manager Links -->
+    <ng-container *ngIf="getRole() === 'Manager'">
+      <a class="sidebar-nav-link" routerLink="/manager/dashboard" routerLinkActive="active">
+        <i class="bi bi-columns-gap"></i>
+        <span>Dashboard</span>
+      </a>
+      <a class="sidebar-nav-link" routerLink="/manager/leads" routerLinkActive="active">
+        <i class="bi bi-check2-square"></i>
+        <span>Assigned Leads</span>
+      </a>
+      <a class="sidebar-nav-link" routerLink="/manager/opportunities" routerLinkActive="active">
+        <i class="bi bi-handshake"></i>
+        <span>Opportunities</span>
+      </a>
+    </ng-container>
 
-        <li class="nav-item mb-2">
-
-            <a class="nav-link text-white">
-
-                Dashboard
-
-            </a>
-
-        </li>
-
-        <li class="nav-item mb-2">
-
-            <a class="nav-link text-white">
-
-                Leads
-
-            </a>
-
-        </li>
-
-        <li class="nav-item mb-2">
-
-            <a class="nav-link text-white">
-
-                Opportunities
-
-            </a>
-
-        </li>
-
-    </ul>
-
+    <!-- Admin Links -->
+    <ng-container *ngIf="getRole() === 'Admin'">
+      <a class="sidebar-nav-link" routerLink="/admin/dashboard" routerLinkActive="active">
+        <i class="bi bi-columns-gap"></i>
+        <span>Dashboard</span>
+      </a>
+      <a class="sidebar-nav-link" routerLink="/admin/users" routerLinkActive="active">
+        <i class="bi bi-people"></i>
+        <span>User Management</span>
+      </a>
+    </ng-container>
+  </div>
 </div>

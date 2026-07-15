@@ -1,3 +1,6 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ManagerDashboardComponent } from './dashboard';
@@ -10,7 +13,8 @@ describe('ManagerDashboardComponent', () => {
   beforeEach(async () => {
 
     await TestBed.configureTestingModule({
-      imports: [ManagerDashboardComponent]
+      imports: [ManagerDashboardComponent],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()]
     }).compileComponents();
 
     fixture = TestBed.createComponent(ManagerDashboardComponent);

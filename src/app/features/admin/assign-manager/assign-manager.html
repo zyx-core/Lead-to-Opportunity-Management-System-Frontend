@@ -2,7 +2,12 @@
 
     <h2>
 
-        Assign Manager
+         <tr *ngFor="let item of pipeline">
+              <td>{{ item.leadId }}</td>
+              <td >{{ item.companyName }}</td>
+             
+              
+              </tr>
 
     </h2>
 
@@ -10,21 +15,47 @@
 
         <div class="card-body">
 
-            <p>
+            
 
-                <strong>
+              <form
+                [formGroup]="form"
+                (ngSubmit)="assignManager()">
 
-                    Lead ID:
-
-                </strong>
-
-                {{ leadId }}
-
-            </p>
 
             <form
                 [formGroup]="form"
                 (ngSubmit)="assignManager()">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Select Lead
+
+                    </label>
+
+                    <select
+                        class="form-select"
+                        formControlName="leadId">
+
+                        <option
+                            value="0">
+
+                            -- Select Lead --
+
+                        </option>
+
+                        @for (item of pipeline; track item.leadId) {
+                        <option [value]="item.leadId">
+                            {{ item.leadId }} {{ item.companyName }}
+                         </option>
+  
+
+                        }
+
+                    </select>
+
+                </div>
 
                 <div class="mb-3">
 
@@ -59,7 +90,8 @@
                     </select>
 
                 </div>
-
+              
+           
                 <button
                     class="btn btn-primary"
                     type="submit">
@@ -70,8 +102,7 @@
 
             </form>
 
-        </div>
+        
 
-    </div>
+    
 
-</div>

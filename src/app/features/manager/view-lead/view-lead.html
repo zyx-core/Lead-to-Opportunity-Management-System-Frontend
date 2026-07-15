@@ -1,95 +1,163 @@
-<h2 class="mb-4">Lead Details</h2>
+<div *ngIf="isloading" class="d-flex justify-content-center align-items-center vh-100">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-3">Loading leads...</p>
+</div>
 
-<div *ngIf="lead">
+<div class="row justify-content-center" *ngIf="lead">
+  <div class="col-12 col-lg-8">
+    <div class="premium-card p-4">
+      <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
+        <div class="d-flex align-items-center gap-2">
+          <a class="btn btn-sm btn-light border" routerLink="/manager/leads">
+            <i class="bi bi-arrow-left"></i>
+          </a>
+          <div>
+            <h2 class="page-title mb-1">Review Lead</h2>
+            <p class="text-muted small mb-0">Review details and execute approval actions on this lead.</p>
+          </div>
+        </div>
+      </div>
+<div *ngIf="!isloading">
+      <!-- Details Table -->
+      <div class="table-responsive mb-4">
+        <table class="table-modern border">
+          <tbody>
+            <tr>
+              <td class="text-muted small fw-semibold" style="width: 30%;">Company Name</td>
+              <td class="fw-bold text-primary">{{ lead.companyName }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Contact Name</td>
+              <td class="fw-medium">{{ lead.contactName }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Email Address</td>
+              <td>{{ lead.email }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Phone Number</td>
+              <td>{{ lead.phone }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Requirements</td>
+              <td class="text-muted text-wrap">{{ lead.requirement }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Estimated Value</td>
+              <td class="fw-semibold">{{ lead.estimatedValue | currency:'INR':'symbol':'1.0-0' }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Lead Source</td>
+              <td>{{ lead.source }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Region</td>
+              <td>{{ lead.region }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Status</td>
+              <td>
+                <span class="badge-custom" [ngClass]="{
+                  'badge-draft': lead.status === 'Draft',
+                  'badge-review': lead.status === 'UnderReview',
+                  'badge-approved': lead.status === 'Approved' || lead.status === 'Converted',
+                  'badge-rejected': lead.status === 'Rejected',
+                  'badge-mod-req': lead.status === 'ModificationRequested'
+                }">
+                  {{ lead.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
 
-    <table class="table table-bordered">
-        <tr>
-            <th>Company</th>
-            <td>{{lead.companyName}}</td>
-        </tr>
-        <tr>
-            <th>Contact</th>
-            <td>{{lead.contactName}}</td>
-        </tr>
-        <tr>
-            <th>Email</th>
-            <td>{{lead.email}}</td>
-        </tr>
-        <tr>
-            <th>Phone</th>
-            <td>{{lead.phone}}</td>
-        </tr>
-        <tr>
-            <th>Requirement</th>
-            <td>{{lead.requirement}}</td>
-        </tr>
-        <tr>
-            <th>Estimated Value</th>
-            <td>{{lead.estimatedValue | currency:'INR'}}</td>
-        </tr>
-        <tr>
-            <th>Source</th>
-            <td>{{lead.source}}</td>
-        </tr>
-        <tr>
-            <th>Region</th>
-            <td>{{lead.region}}</td>
-        </tr>
-        <tr>
-            <th>Status</th>
-            <td>{{lead.status}}</td>
-        </tr>
-    </table>
+      <!-- Action Panel Buttons -->
+      <div class="row g-2 mb-4">
+        <div class="col-12 col-md-4">
+          <button 
+            class="btn btn-success w-100 py-2.5 fw-semibold d-flex align-items-center justify-content-center gap-2"
+            (click)="approveLead()"
+          >
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Confirm Approval</span>
+          </button>
+        </div>
 
-    <button 
-        class="btn btn-success mb-4" 
-        (click)="approveLead()">
-        Approve Lead
-    </button>
+        <div class="col-12 col-md-4">
+          <button 
+            class="btn btn-warning w-100 py-2.5 fw-semibold text-white d-flex align-items-center justify-content-center gap-2"
+            (click)="toggleModForm()"
+            [ngClass]="{ 'active': showModForm }"
+          >
+            <i class="bi bi-chat-left-dots-fill"></i>
+            <span>Request Revision</span>
+          </button>
+        </div>
 
-    <hr>
+        <div class="col-12 col-md-4">
+          <button 
+            class="btn btn-danger w-100 py-2.5 fw-semibold d-flex align-items-center justify-content-center gap-2"
+            (click)="toggleRejectForm()"
+            [ngClass]="{ 'active': showRejectForm }"
+          >
+            <i class="bi bi-x-circle-fill"></i>
+            <span>Reject Permanently</span>
+          </button>
+        </div>
+      </div>
 
-    <h4>Reject Lead</h4>
-    <form [formGroup]="rejectForm" (ngSubmit)="rejectLead()">
-        <textarea 
+      <!-- Toggleable Form: Modification Request Details -->
+      <div class="card bg-light border-0 p-3 mb-4 rounded-3 shadow-inner" *ngIf="showModForm">
+        <h6 class="fw-bold mb-2 text-warning"><i class="bi bi-chat-left-quote-fill me-1"></i>Request Revision Comments</h6>
+        <form [formGroup]="modificationForm" (ngSubmit)="requestModification()">
+          <textarea 
+            class="form-control mb-3" 
+            rows="3" 
+            formControlName="comment" 
+            placeholder="Specify what details require revision..."
+          ></textarea>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary" (click)="toggleModForm()">Cancel</button>
+            <button type="submit" class="btn btn-sm btn-warning text-white">Submit Request</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Toggleable Form: Reject Reason Details -->
+      <div class="card bg-light border-0 p-3 mb-4 rounded-3 shadow-inner" *ngIf="showRejectForm">
+        <h6 class="fw-bold mb-2 text-danger"><i class="bi bi-exclamation-octagon-fill me-1"></i>Reject Lead Reason</h6>
+        <form [formGroup]="rejectForm" (ngSubmit)="rejectLead()">
+          <textarea 
             class="form-control mb-3" 
             rows="3" 
             formControlName="reason" 
-            placeholder="Reason for rejection...">
-        </textarea>
-        <button class="btn btn-danger" type="submit">
-            Reject Lead
-        </button>
-    </form>
-    <hr>
+            placeholder="Provide comments explaining the rejection..."
+          ></textarea>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary" (click)="toggleRejectForm()">Cancel</button>
+            <button type="submit" class="btn btn-sm btn-danger">Confirm Rejection</button>
+          </div>
+        </form>
+      </div>
 
-<a
-    class="btn btn-dark"
-    [routerLink]="[
-        '/audit',
-        'Lead',
-        lead!.id
-    ]">
+      <!-- Bottom History Link -->
+      <div class="border-top pt-3 text-center">
+        <a 
+          class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-2"
+          [routerLink]="['/audit', 'Lead', lead.id]"
+        >
+          <i class="bi bi-clock-history"></i>
+          <span>View Audit History & Activity Log</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
 
-    View Audit History
-
-</a>
-
-    <hr>
-
-    <h4>Request Modification</h4>
-    <form [formGroup]="modificationForm" (ngSubmit)="requestModification()">
-        <div class="mb-3">
-            <textarea 
-                class="form-control" 
-                rows="3" 
-                formControlName="comment" 
-                placeholder="Modification details required...">
-            </textarea>
-        </div>
-        <button type="submit" class="btn btn-warning">
-            Request Modification
-        </button>
-    </form>
-
+<div *ngIf="!lead" class="container mt-5">
+  <div class="alert alert-warning text-center">
+    <i class="bi bi-exclamation-circle me-1"></i>Lead not found.
+  </div>
 </div>

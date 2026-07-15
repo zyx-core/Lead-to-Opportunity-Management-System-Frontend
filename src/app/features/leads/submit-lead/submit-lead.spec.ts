@@ -1,17 +1,21 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SubmitLead } from './submit-lead';
+import { SubmitLeadComponent } from './submit-lead';
 
-describe('SubmitLead', () => {
-  let component: SubmitLead;
-  let fixture: ComponentFixture<SubmitLead>;
+describe('SubmitLeadComponent', () => {
+  let component: SubmitLeadComponent;
+  let fixture: ComponentFixture<SubmitLeadComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SubmitLead],
+      imports: [SubmitLeadComponent],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SubmitLead);
+    fixture = TestBed.createComponent(SubmitLeadComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

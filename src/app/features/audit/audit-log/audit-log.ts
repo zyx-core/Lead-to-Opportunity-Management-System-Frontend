@@ -1,68 +1,72 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 
 import { AuditService } from '../../../core/services/audit.service';
-import { AuditLog } from '../../../shared/models/admin/audit-log.model'; 
+import { AuditLog } from '../../../shared/models/admin/audit-log.model';
 
 @Component({
-    selector: 'app-audit-log',
-    standalone: true,
-    imports: [
-        CommonModule
-    ],
-    templateUrl: './audit-log.html',
-    styleUrl: './audit-log.scss'
+  selector: 'app-audit-log',
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule
+  ],
+  templateUrl: './audit-log.html',
+  styleUrl: './audit-log.scss'
 })
 export class AuditLogComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private auditService = inject(AuditService);
 
-    private route = inject(ActivatedRoute);
+  allLogs: AuditLog[] = [];
+  pagedLogs: AuditLog[] = [];
 
-    private auditService = inject(AuditService);
+  currentPage = 1;
+  pageSize = 5;
+  totalPages = 1;
+  pageNumbers: number[] = [];
 
-    logs: AuditLog[] = [];
+  entityType!: string;
+  entityId!: number;
 
-    entityType!: string;
+  ngOnInit(): void {
+    this.entityType = this.route.snapshot.paramMap.get('entityType')!;
+    this.entityId = Number(this.route.snapshot.paramMap.get('entityId'));
+    this.loadAuditLogs();
+  }
 
-    entityId!: number;
+  loadAuditLogs(): void {
+    this.auditService.getAuditLogs(this.entityType, this.entityId).subscribe({
+      next: (data) => {
+        this.allLogs = data;
+        this.currentPage = 1;
+        this.updatePagedLogs();
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
+  }
 
-    ngOnInit(): void {
+  updatePagedLogs(): void {
+    this.totalPages = Math.ceil(this.allLogs.length / this.pageSize);
+    this.pageNumbers = Array.from({ length: this.totalPages }, (_, i) => i + 1);
 
-        this.entityType =
-            this.route.snapshot.paramMap.get('entityType')!;
+    const startIndex = (this.currentPage - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.pagedLogs = this.allLogs.slice(startIndex, endIndex);
+  }
 
-        this.entityId =
-            Number(
-                this.route.snapshot.paramMap.get('entityId')
-            );
-
-        this.loadAuditLogs();
-
+  setPage(page: number): void {
+    if (page < 1 || page > this.totalPages) {
+      return;
     }
+    this.currentPage = page;
+    this.updatePagedLogs();
+  }
 
-    loadAuditLogs(): void {
-
-        this.auditService
-            .getAuditLogs(
-                this.entityType,
-                this.entityId
-            )
-            .subscribe({
-
-                next: data => {
-
-                    this.logs = data;
-
-                },
-
-                error: err => {
-
-                    console.error(err);
-
-                }
-
-            });
-
-    }
-
+  goBack(): void {
+    window.history.back();
+  }
 }

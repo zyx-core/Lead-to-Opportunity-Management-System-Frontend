@@ -1,65 +1,172 @@
-<h2>Employee Dashboard</h2>
-
-<div class="row">
-
-    <div class="col-md-4 mb-3">
-
-        <div class="card text-bg-primary">
-
-            <div class="card-body">
-
-                <h5>Draft</h5>
-
-                <h2>{{dashboard?.draftLeads}}</h2>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-4 mb-3">
-
-        <div class="card text-bg-warning">
-
-            <div class="card-body">
-
-                <h5>Under Review</h5>
-
-                <h2>{{dashboard?.underReviewLeads}}</h2>
-
-            </div>
-
-        </div>
-
-    </div>
-    
-
-    <div class="col-md-4 mb-3">
-
-        <div class="card text-bg-success">
-
-            <div class="card-body">
-
-                <h5>Approved</h5>
-
-                <h2>{{dashboard?.approvedLeads}}</h2>
-
-            </div>
-
-        </div>
-
-    </div>
-    <div class="mt-4">
-
-    <a
-        routerLink="/employee/leads"
-        class="btn btn-primary">
-
-        Go To My Leads
-
-    </a>
-
+<div class="mb-4">
+  <h1 class="page-title mb-1">Employee Dashboard</h1>
+  <p class="text-muted small">Welcome back. Here is an overview of your pipeline performance.</p>
 </div>
 
+<div *ngIf="isloading" class="d-flex justify-content-center align-items-center vh-100">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-3">Loading dashboard...</p>
+</div>
+<div *ngIf="!isloading">
+<!-- Standard Columnar Row for Stats -->
+<div class="row g-4 columnar-row-gap" *ngIf="dashboard">
+  <!-- Card 1: Lead Status Breakdown -->
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="premium-card p-4 d-flex flex-column justify-content-between h-100">
+      <div>
+        <h5 class="section-heading mb-3 d-flex justify-content-between align-items-center" style="font-size: 0.95rem;">
+          <span>Status Breakdown</span>
+          <i class="bi bi-three-dots text-muted"></i>
+        </h5>
+        <div class="d-flex align-items-center gap-3 py-1">
+          <div 
+            class="donut-chart flex-shrink-0"
+            [style.background]="'conic-gradient(var(--darkest-navy) 0% ' + approvedPercent + '%, var(--deep-navy) ' + approvedPercent + '% ' + (approvedPercent + reviewPercent) + '%, var(--muted-blue-gray) ' + (approvedPercent + reviewPercent) + '% ' + (approvedPercent + reviewPercent + draftPercent) + '%, var(--light-blue-gray) ' + (approvedPercent + reviewPercent + draftPercent) + '% ' + (approvedPercent + reviewPercent + draftPercent + modReqPercent) + '%, var(--off-white) ' + (approvedPercent + reviewPercent + draftPercent + modReqPercent) + '% 100%)'"
+            style="width: 80px; height: 80px;"
+          >
+            <div class="donut-inner" style="top: 15%; left: 15%; right: 15%; bottom: 15%;">
+              <span style="font-size: 0.95rem;">{{ totalLeads }}</span>
+            </div>
+          </div>
+          <div class="d-flex flex-column gap-1 w-100" style="font-size: 0.72rem;">
+            <div class="d-flex justify-content-between">
+              <span class="text-muted"><i class="bi bi-circle-fill me-1" style="color: var(--darkest-navy); font-size: 0.45rem;"></i> Approved</span>
+              <span class="fw-bold">{{ approvedPercent }}%</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-muted"><i class="bi bi-circle-fill me-1" style="color: var(--deep-navy); font-size: 0.45rem;"></i> Review</span>
+              <span class="fw-bold">{{ reviewPercent }}%</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-muted"><i class="bi bi-circle-fill me-1" style="color: var(--muted-blue-gray); font-size: 0.45rem;"></i> Draft</span>
+              <span class="fw-bold">{{ draftPercent }}%</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-muted"><i class="bi bi-circle-fill me-1" style="color: var(--light-blue-gray); font-size: 0.45rem;"></i> Mod Req</span>
+              <span class="fw-bold">{{ modReqPercent }}%</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-muted"><i class="bi bi-circle-fill me-1" style="color: var(--off-white); border: 1px solid var(--light-blue-gray); border-radius: 50%; font-size: 0.45rem;"></i> Rejected</span>
+              <span class="fw-bold">{{ rejectedPercent }}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2: Total Active Leads -->
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="premium-card p-4 d-flex flex-column justify-content-between h-100 position-relative overflow-hidden">
+      <div class="position-absolute end-0 top-0 p-3 opacity-10">
+        <i class="bi bi-people-fill text-muted" style="font-size: 3.5rem;"></i>
+      </div>
+      <div>
+        <h5 class="section-heading mb-1" style="font-size: 0.95rem;">Total Active Leads</h5>
+        <span class="text-muted small">Currently assigned to you</span>
+      </div>
+      <div class="mt-4 d-flex align-items-end justify-content-between">
+        <span class="fw-bold text-dark" style="font-size: 2.8rem; line-height: 1;">{{ totalLeads }}</span>
+        <span class="badge bg-light text-muted border d-flex align-items-center gap-1 mb-1 py-1 px-2 font-label-sm" style="font-size: 0.7rem;">
+          <i class="bi bi-graph-up"></i>
+          <span>Active</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3: Approval Ratio -->
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="premium-card p-4 d-flex flex-column justify-content-between h-100">
+      <div>
+        <h5 class="section-heading mb-3" style="font-size: 0.95rem;">Approval Ratio</h5>
+        <div class="d-flex flex-column align-items-center justify-content-center">
+          <div 
+            class="donut-chart mb-3"
+            [style.background]="'conic-gradient(var(--darkest-navy) 0% ' + approvalRatioApproved + '%, var(--light-blue-gray) ' + approvalRatioApproved + '% 100%)'"
+            style="width: 80px; height: 80px;"
+          >
+            <div class="donut-inner" style="top: 15%; left: 15%; right: 15%; bottom: 15%;">
+              <span style="font-size: 0.85rem;">{{ approvalRatioApproved }}%</span>
+            </div>
+          </div>
+          <div class="d-flex justify-content-around w-100 border-top pt-2" style="font-size: 0.75rem;">
+            <div class="text-center">
+              <div class="text-muted fw-bold">{{ dashboard.approvedLeads }}</div>
+              <div class="text-muted small">Approved</div>
+            </div>
+            <div class="text-center">
+              <div class="text-muted fw-bold">{{ dashboard.rejectedLeads }}</div>
+              <div class="text-muted small">Rejected</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4: Conversion Snapshot -->
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="premium-card p-4 d-flex flex-column justify-content-between h-100">
+      <div>
+        <h5 class="section-heading mb-3" style="font-size: 0.95rem;">Conversion Snapshot</h5>
+        <div class="d-flex align-items-center justify-content-between mt-3">
+          <div>
+            <div class="fw-bold text-dark" style="font-size: 1.8rem; line-height: 1;">65%</div>
+            <span class="text-muted small">Target Ops Rate</span>
+          </div>
+          <div 
+            class="donut-chart"
+            [style.background]="'conic-gradient(var(--deep-navy) 0% 65%, var(--light-blue-gray) 65% 100%)'"
+            style="width: 80px; height: 80px;"
+          >
+            <div class="donut-inner" style="top: 15%; left: 15%; right: 15%; bottom: 15%; color: var(--deep-navy);">
+              <i class="bi bi-trophy-fill" style="font-size: 1.1rem;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Access Section -->
+<div class="premium-card p-4 mt-4">
+  <div class="border-bottom pb-2 mb-4">
+    <h5 class="section-heading mb-1">Quick Access</h5>
+    <p class="text-muted small mb-0">Frequently used modules and actions</p>
+  </div>
+  
+  <div class="row g-4">
+    <!-- Tile 1: My Leads -->
+    <div class="col-12 col-sm-4">
+      <a class="quick-access-tile h-100" routerLink="/employee/leads">
+        <div class="quick-access-icon-wrapper bg-light text-muted border">
+          <i class="bi bi-funnel"></i>
+        </div>
+        <span>My Leads</span>
+      </a>
+    </div>
+
+    <!-- Tile 2: My Opportunities -->
+    <div class="col-12 col-sm-4">
+      <a class="quick-access-tile h-100" routerLink="/employee/opportunities">
+        <div class="quick-access-icon-wrapper bg-light text-muted border">
+          <i class="bi bi-handshake"></i>
+        </div>
+        <span>My Opportunities</span>
+      </a>
+    </div>
+
+    <!-- Tile 3: Create Lead -->
+    <div class="col-12 col-sm-4">
+      <a class="quick-access-tile h-100" routerLink="/employee/leads/create">
+        <div class="quick-access-icon-wrapper bg-light text-muted border">
+          <i class="bi bi-plus-circle"></i>
+        </div>
+        <span>Create Lead</span>
+      </a>
+    </div>
+  </div>
+  </div>
 </div>

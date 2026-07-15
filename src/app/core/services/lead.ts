@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
 
@@ -9,6 +9,7 @@ import { Lead } from '../../shared/models/leads/lead.model';
 import { CreateLeadRequest } from '../../shared/models/leads/create-lead-request.model';
 import { UpdateLeadRequest } from '../../shared/models/leads/update-lead-request.model';
 import { SubmitLeadRequest } from '../../shared/models/leads/submit-lead-request.model';
+import { PagedResult } from '../../shared/models/pagination/paged-result.model';
 
 @Injectable({
   providedIn: 'root'
@@ -18,10 +19,12 @@ export class LeadService {
   private apiUrl =
 `${environment.apiUrl}/leads`;
 
-getMyLeads(): Observable<Lead[]> {
+getMyLeads(pageNumber: number = 1, pageSize: number = 5): Observable<PagedResult<Lead>> {
+    let params = new HttpParams()
+        .set('pageNumber', pageNumber.toString())
+        .set('pageSize', pageSize.toString());
 
-    return this.http.get<Lead[]>(this.apiUrl);
-
+    return this.http.get<PagedResult<Lead>>(this.apiUrl, { params });
 }
 getLead(id:number):Observable<Lead>{
 

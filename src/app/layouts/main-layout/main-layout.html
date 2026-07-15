@@ -1,17 +1,48 @@
-<div class="d-flex vh-100">
+<div class="d-flex vh-100 position-relative">
+  <app-sidebar></app-sidebar>
 
-    <app-sidebar></app-sidebar>
+  <div class="flex-grow-1 d-flex flex-column" style="overflow-y: auto;">
+    <app-header></app-header>
 
-    <div class="flex-grow-1">
-
-        <app-header></app-header>
-
-        <div class="container-fluid mt-3">
-
-            <router-outlet></router-outlet>
-
-        </div>
-
+    <div class="container-fluid mt-3 mb-4">
+      <router-outlet></router-outlet>
     </div>
+  </div>
 
+  <!-- Global Custom Toast Notifications Overlay -->
+  <div class="toast-container position-absolute top-0 end-0 p-3" style="z-index: 9999;">
+    <div 
+      *ngFor="let toast of (toasts$ | async)" 
+      class="toast show align-items-center border-0 mb-2 shadow-sm rounded-3" 
+      [ngClass]="{
+        'bg-success-subtle text-success border-start border-4 border-success': toast.type === 'success',
+        'bg-danger-subtle text-danger border-start border-4 border-danger': toast.type === 'error',
+        'bg-warning-subtle text-warning border-start border-4 border-warning': toast.type === 'warning',
+        'bg-info-subtle text-info border-start border-4 border-info': toast.type === 'info'
+      }"
+      role="alert" 
+      aria-live="assertive" 
+      aria-atomic="true"
+      style="display: flex; min-width: 280px;"
+    >
+      <div class="d-flex w-100 p-3 align-items-center">
+        <div class="toast-body flex-grow-1 fw-semibold small">
+          <i class="bi me-2" [ngClass]="{
+            'bi-check-circle-fill': toast.type === 'success',
+            'bi-exclamation-octagon-fill': toast.type === 'error',
+            'bi-exclamation-triangle-fill': toast.type === 'warning',
+            'bi-info-circle-fill': toast.type === 'info'
+          }"></i>
+          {{ toast.message }}
+        </div>
+        <button 
+          type="button" 
+          class="btn-close ms-auto text-reset small" 
+          (click)="toastService.remove(toast.id)"
+          aria-label="Close"
+          style="font-size: 0.75rem;"
+        ></button>
+      </div>
+    </div>
+  </div>
 </div>

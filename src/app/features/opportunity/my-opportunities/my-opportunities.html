@@ -1,0 +1,65 @@
+<div *ngIf="isloading" class="d-flex justify-content-center align-items-center vh-100">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-3">Loading leads...</p>
+</div>
+
+
+<div class="premium-card p-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 border-bottom pb-3">
+    <div>
+      <h2 class="page-title mb-1">My Opportunities</h2>
+      <p class="text-muted small mb-0">Follow and track converted oportunidades assigned to you.</p>
+    </div>
+  </div>
+<div *ngIf="!isloading">
+  <div class="table-responsive">
+    <table class="table-modern">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Stage</th>
+          <th class="text-end">Estimated Value</th>
+          <th class="text-end">Expected Closure</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let opp of pagedOpportunities" class="align-middle">
+          <td class="fw-bold text-primary">{{ opp.companyName }}</td>
+          <td>
+            <span class="badge-custom">
+              {{ opp.stage }}
+            </span>
+          </td>
+          <td class="text-end fw-medium">{{ opp.estimatedValue | currency:'INR':'symbol':'1.0-0' }}</td>
+          <td class="text-end text-muted">{{ opp.expectedClosureDate | date:'mediumDate' }}</td>
+        </tr>
+        <tr *ngIf="allOpportunities.length === 0">
+          <td colspan="4" class="text-center py-4 text-muted">No opportunities found. Converted leads will display here.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination Controls -->
+  <div class="d-flex justify-content-between align-items-center mt-4 border-top pt-3" *ngIf="totalPages > 1">
+    <span class="small text-muted">Showing page {{ currentPage }} of {{ totalPages }} ({{ allOpportunities.length }} total items)</span>
+    <nav>
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <button type="button" class="page-link" (click)="setPage(currentPage - 1)">Previous</button>
+        </li>
+        <li class="page-item" *ngFor="let p of pageNumbers" [class.active]="p === currentPage">
+          <button type="button" class="page-link" (click)="setPage(p)">{{ p }}</button>
+        </li>
+        <li class="page-item" [class.disabled]="currentPage === totalPages">
+          <button type="button" class="page-link" (click)="setPage(currentPage + 1)">Next</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  </div>
+
+  <div class="mt-4 border-top pt-3">
+    <a routerLink="/employee/leads" class="btn btn-outline-secondary py-2 px-4">Back to My Leads</a>
+  </div>
+</div>

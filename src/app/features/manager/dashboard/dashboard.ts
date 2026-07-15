@@ -1,10 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-
-
 import { DashboardService } from '../../../core/services/manager-dashboard.service';
-import { ManagerDashboard } from '../../../shared/models/dashboard/manager-dashboard';
+import { ManagerDashboard, OpportunityStageCount } from '../../../shared/models/dashboard/manager-dashboard';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -22,15 +20,17 @@ export class ManagerDashboardComponent implements OnInit {
     private dashboardService = inject(DashboardService);
 
     dashboard?: ManagerDashboard;
+    
 
     ngOnInit(): void {
 
         this.loadDashboard();
 
     }
+    isloading = false;
 
     loadDashboard(): void {
-
+        this.isloading =true;
         this.dashboardService
             .getManagerDashboard()
             .subscribe({
@@ -42,12 +42,15 @@ export class ManagerDashboardComponent implements OnInit {
                 },
 
                 error: (err: any) => {
+                    this.isloading=false;
 
                     console.error(err);
 
                 }
 
             });
+            
+            this.isloading=false;
 
     }
 

@@ -8,6 +8,8 @@ import { AdminService } from '../../../core/services/admin.service';
 
 import { Manager } from '../../../shared/models/admin/manager.model';
 import { UserService } from '../../../core/services/user';
+import { LeadService } from '../../../core/services/lead';
+import { Pipeline } from '../../../shared/models/admin/pipeline.model';
 
 @Component({
     selector: 'app-assign-manager',
@@ -31,21 +33,32 @@ export class AssignManagerComponent implements OnInit {
 
     private userService = inject(UserService);
 
+     
+
+   
+
     leadId!: number;
 
     managers: Manager[] = [];
+    pipeline: Pipeline[] = [];
 
     form = this.fb.group({
 
-        managerId: [0, Validators.required]
+        managerId: [0, Validators.required],
+        leadId: [0,Validators.required]
+        
 
     });
 
+    currentPage = 1;
+    pageSize = 5;
+    totalCount = 0;
+    totalPages = 1;
+    pageNumbers: number[] = [];
+
     ngOnInit(): void {
 
-        this.leadId = Number(
-            this.route.snapshot.paramMap.get('id')
-        );
+        this.loadPipeline();
 
         this.loadManagers();
 
@@ -73,6 +86,21 @@ export class AssignManagerComponent implements OnInit {
 
     }
 
+     loadPipeline(): void {
+        this.adminService
+            .getPipeline(this.currentPage, this.pageSize)
+            .subscribe({
+                next: data => {
+                    this.pipeline = data.items;
+                    this.totalCount = data.totalCount;
+                    this.totalPages = Math.ceil(this.totalCount / this.pageSize);
+                    this.pageNumbers = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+                },
+                error: err => {
+                    console.error(err);
+                }
+            });
+        }
     assignManager(): void {
 
         if (this.form.invalid) {
@@ -85,13 +113,13 @@ export class AssignManagerComponent implements OnInit {
 
         const request = {
 
-            managerId: this.form.value.managerId!
+            managerId: this.form.value.managerId!,
+            leadId: this.form.value.leadId!
 
         };
 
         this.adminService
             .assignManager(
-                this.leadId,
                 request
             )
             .subscribe({

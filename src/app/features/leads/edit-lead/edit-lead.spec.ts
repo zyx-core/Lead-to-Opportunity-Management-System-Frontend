@@ -1,17 +1,21 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EditLead } from './edit-lead';
+import { EditLeadComponent } from './edit-lead';
 
-describe('EditLead', () => {
-  let component: EditLead;
-  let fixture: ComponentFixture<EditLead>;
+describe('EditLeadComponent', () => {
+  let component: EditLeadComponent;
+  let fixture: ComponentFixture<EditLeadComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EditLead],
+      imports: [EditLeadComponent],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(EditLead);
+    fixture = TestBed.createComponent(EditLeadComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

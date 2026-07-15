@@ -36,17 +36,22 @@ export class SubmitLeadComponent implements OnInit {
   ngOnInit(): void {
     this.loadManagers();
   }
+  isloading = false;
 
   // Retrieve manager collection to build out the selection UI
   loadManagers(): void {
+    this.isloading = true;
     this.userService.getManagers().subscribe({
+      
       next: (data) => {
         this.managers = data;
       },
       error: (err: any) => {
         console.error('Failed to load managers lists:', err);
+        this.isloading=false;
       }
     });
+    this.isloading=false;
   }
 
   // Dispatch the submission request payload to the API

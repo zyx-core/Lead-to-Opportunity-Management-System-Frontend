@@ -1,20 +1,13 @@
-<nav class="navbar navbar-light bg-light border-bottom">
+<div class="app-header w-100">
+  <div class="header-brand">
+    Lead-to-Opportunity Management System
+  </div>
 
-    <div class="container-fluid">
-
-        <span class="navbar-brand">
-
-            Lead To Opportunity Management
-
-        </span>
-
-        <button
-            class="btn btn-outline-danger">
-
-            Logout
-
-        </button>
-
-    </div>
-
-</nav>
+  <div class="d-flex align-items-center gap-3">
+    <!-- Logout button -->
+    <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1" (click)="logout()">
+      <i class="bi bi-box-arrow-right"></i>
+      <span>Logout</span>
+    </button>
+  </div>
+</div>

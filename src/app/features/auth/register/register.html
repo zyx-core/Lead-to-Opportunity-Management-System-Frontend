@@ -1,0 +1,144 @@
+<div class="auth-container d-flex align-items-center justify-content-center min-vh-100 p-3">
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1055;">
+    <div *ngFor="let toast of toasts$ | async" 
+         class="toast align-items-center text-white border-0 show"
+         [ngClass]="'bg-' + toast.type"
+         role="alert">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi" 
+             [ngClass]="{
+               'bi-check-circle': toast.type === 'success',
+               'bi-exclamation-circle': toast.type === 'error',
+               'bi-info-circle': toast.type === 'info',
+               'bi-exclamation-triangle': toast.type === 'warning'
+             }">
+          </i>
+          {{ toast.message }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-card p-4 p-md-5">
+    <div class="text-center mb-4">
+      <div class="brand-icon mb-3">
+        <i class="bi bi-rocket-takeoff text-primary fs-1"></i>
+      </div>
+      <h2 class="auth-title fw-bold">Create an Account</h2>
+      <p class="auth-subtitle text-muted">Join the platform to manage your opportunities</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
+      
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label small fw-semibold text-muted">First Name</label>
+          <div class="input-group input-group-lg">
+            <span class="input-group-text bg-light border-end-0 text-muted">
+              <i class="bi bi-person"></i>
+            </span>
+            <input type="text" 
+                   class="form-control bg-light border-start-0 ps-0" 
+                   placeholder="First name"
+                   formControlName="firstName">
+          </div>
+          <div *ngIf="registerForm.get('firstName')?.touched && registerForm.get('firstName')?.invalid" 
+               class="text-danger small mt-1">
+            First name is required
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+          <label class="form-label small fw-semibold text-muted">Last Name</label>
+          <div class="input-group input-group-lg">
+            <span class="input-group-text bg-light border-end-0 text-muted">
+              <i class="bi bi-person"></i>
+            </span>
+            <input type="text" 
+                   class="form-control bg-light border-start-0 ps-0" 
+                   placeholder="Last name"
+                   formControlName="lastName">
+          </div>
+          <div *ngIf="registerForm.get('lastName')?.touched && registerForm.get('lastName')?.invalid" 
+               class="text-danger small mt-1">
+            Last name is required
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label small fw-semibold text-muted">Email Address</label>
+        <div class="input-group input-group-lg">
+          <span class="input-group-text bg-light border-end-0 text-muted">
+            <i class="bi bi-envelope"></i>
+          </span>
+          <input type="email" 
+                 class="form-control bg-light border-start-0 ps-0" 
+                 placeholder="name@company.com"
+                 formControlName="email">
+        </div>
+        <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" 
+             class="text-danger small mt-1">
+          Please enter a valid email
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label small fw-semibold text-muted">Region</label>
+        <div class="input-group input-group-lg">
+          <span class="input-group-text bg-light border-end-0 text-muted">
+            <i class="bi bi-globe"></i>
+          </span>
+          <select class="form-select bg-light border-start-0 ps-0" formControlName="region">
+            <option value="" disabled selected>Select Region...</option>
+            <option value="North">North</option>
+            <option value="South">South</option>
+            <option value="East">East</option>
+            <option value="West">West</option>
+            <option value="International">International</option>
+          </select>
+        </div>
+        <div *ngIf="registerForm.get('region')?.touched && registerForm.get('region')?.invalid" 
+             class="text-danger small mt-1">
+          Region is required
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label small fw-semibold text-muted">Password</label>
+        <div class="input-group input-group-lg">
+          <span class="input-group-text bg-light border-end-0 text-muted">
+            <i class="bi bi-lock"></i>
+          </span>
+          <input type="password" 
+                 class="form-control bg-light border-start-0 ps-0" 
+                 placeholder="••••••••"
+                 formControlName="password">
+        </div>
+        <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" 
+             class="text-danger small mt-1">
+          Password must be at least 6 characters
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger py-2 small mb-4">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+      </div>
+
+      <button type="submit" 
+              class="btn btn-primary btn-lg w-100 fw-semibold d-flex justify-content-center align-items-center gap-2"
+              [disabled]="isLoading">
+        <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status"></span>
+        <span>{{ isLoading ? 'Creating account...' : 'Sign Up' }}</span>
+      </button>
+
+      <div class="text-center mt-4">
+        <p class="text-muted small">
+          Already have an account? 
+          <a routerLink="/login" class="text-primary fw-semibold text-decoration-none">Sign in here</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</div>

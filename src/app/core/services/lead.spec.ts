@@ -1,13 +1,16 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
 
-import { Lead } from './lead';
+import { LeadService } from './lead';
 
-describe('Lead', () => {
-  let service: Lead;
+describe('LeadService', () => {
+  let service: LeadService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Lead);
+    TestBed.configureTestingModule({ providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()] });
+    service = TestBed.inject(LeadService);
   });
 
   it('should be created', () => {

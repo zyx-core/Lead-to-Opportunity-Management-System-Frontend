@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { LoginRequest } from '../../shared/models/auth/login-request.model';
 import { LoginResponse } from '../../shared/models/auth/login-response.model';
+import { RegisterRequest } from '../../shared/models/auth/register-request.model';
 import { JwtPayload } from '../../shared/models/auth/jwt-payload.model';
 
 @Injectable({
@@ -19,6 +20,13 @@ export class AuthService {
   login(request: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(
       `${this.apiUrl}/login`,
+      request
+    );
+  }
+
+  register(request: RegisterRequest): Observable<void> {
+    return this.http.post<void>(
+      `${this.apiUrl}/register`,
       request
     );
   }

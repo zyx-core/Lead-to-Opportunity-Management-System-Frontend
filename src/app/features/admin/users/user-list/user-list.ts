@@ -6,47 +6,53 @@ import { AdminService } from '../../../../core/services/admin.service';
 import { User } from '../../../../shared/models/admin/user.model';
 
 @Component({
-    selector: 'app-user-list',
-    standalone: true,
-    imports: [
-        CommonModule,
-        RouterModule
-    ],
-    templateUrl: './user-list.html',
-    styleUrl: './user-list.scss'
+  selector: 'app-user-list',
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule
+  ],
+  templateUrl: './user-list.html',
+  styleUrl: './user-list.scss'
 })
 export class UserListComponent implements OnInit {
+  private adminService = inject(AdminService);
 
-    private adminService = inject(AdminService);
+  pagedUsers: User[] = [];
 
-    users: User[] = [];
+  currentPage = 1;
+  pageSize = 5;
+  totalCount = 0;
+  totalPages = 1;
+  pageNumbers: number[] = [];
 
-    ngOnInit(): void {
+  ngOnInit(): void {
+    this.loadUsers();
+  }
 
-        this.loadUsers();
+  loadUsers(): void {
+    this.adminService.getUsers(this.currentPage, this.pageSize).subscribe({
+      next: (data) => {
+        this.pagedUsers = data.items;
+        this.totalCount = data.totalCount;
+        this.totalPages = Math.ceil(this.totalCount / this.pageSize);
+        this.pageNumbers = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
+  }
 
+  setPage(page: number): void {
+    if (page < 1 || page > this.totalPages) {
+      return;
     }
-
-    loadUsers(): void {
-
-        this.adminService
-            .getUsers()
-            .subscribe({
-
-                next: data => {
-
-                    this.users = data;
-
-                },
-
-                error: err => {
-
-                    console.error(err);
-
-                }
-
-            });
-
-    }
-
+    this.currentPage = page;
+    this.loadUsers();
+  }
+  
+  min(a: number, b: number): number {
+    return Math.min(a, b);
+  }
 }

@@ -1,96 +1,72 @@
-<h2 class="mb-4">
+<div class="premium-card p-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 border-bottom pb-3">
+    <div>
+      <h2 class="page-title mb-1">User Management</h2>
+      <p class="text-muted small mb-0">Add, edit, or configure accounts and system roles.</p>
+    </div>
 
-    Users
+    <div class="d-flex gap-3 align-items-center">
+      <button class="btn btn-primary btn-sm d-flex align-items-center gap-1 py-2 px-3" [routerLink]="['/admin/users/create']">
+        <i class="bi bi-person-plus"></i>
+        <span>Create User</span>
+      </button>
+    </div>
+  </div>
 
-</h2>
-
-<div class="mb-3">
-
-    <a
-        routerLink="/admin/users/create"
-        class="btn btn-success">
-
-        Create User
-
-    </a>
-
-</div>
-
-<table
-    class="table table-bordered table-hover"
-    *ngIf="users.length > 0">
-
-    <thead>
-
+  <div class="table-responsive">
+    <table class="table-modern">
+      <thead>
         <tr>
-
-            <th>Name</th>
-
-            <th>Email</th>
-
-            <th>Role</th>
-
-            <th>Region</th>
-
-            <th>Action</th>
-
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Region</th>
+          <th class="text-end">Actions</th>
         </tr>
-
-    </thead>
-
-    <tbody>
-
-        <tr *ngFor="let user of users">
-
-            <td>
-
-                {{ user.firstName }} {{ user.lastName }}
-
-            </td>
-
-            <td>
-
-                {{ user.email }}
-
-            </td>
-
-            <td>
-
-                {{ user.role }}
-
-            </td>
-
-            <td>
-
-                {{ user.region }}
-
-            </td>
-
-            <td>
-
-                <a
-                    class="btn btn-primary btn-sm"
-                    [routerLink]="[
-                        '/admin/users/edit',
-                        user.id
-                    ]">
-
-                    Edit
-
-                </a>
-
-            </td>
-
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of pagedUsers" class="align-middle">
+          <td class="fw-bold text-primary">{{ user.firstName }} {{ user.lastName }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'bg-primary-subtle text-primary': user.role === 'Admin',
+              'bg-warning-subtle text-warning': user.role === 'Manager',
+              'bg-success-subtle text-success': user.role === 'Employee'
+            }" style="font-size: 0.75rem; text-transform: uppercase;">
+              {{ user.role }}
+            </span>
+          </td>
+          <td>{{ user.region || 'Global' }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-warning d-inline-flex align-items-center gap-1" [routerLink]="['/admin/users/edit', user.id]">
+              <i class="bi bi-pencil"></i>
+              <span>Edit</span>
+            </a>
+          </td>
         </tr>
+        <tr *ngIf="totalCount === 0">
+          <td colspan="5" class="text-center py-4 text-muted">No users registered in the system.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-    </tbody>
-
-</table>
-
-<div
-    class="alert alert-info"
-    *ngIf="users.length === 0">
-
-    No users found.
-
+  <!-- Pagination Controls -->
+  <div class="d-flex justify-content-between align-items-center mt-4 border-top pt-3" *ngIf="totalCount > 0">
+    <span class="small text-muted">Showing {{ (currentPage - 1) * pageSize + 1 }} to {{ min(currentPage * pageSize, totalCount) }} of {{ totalCount }} users</span>
+    <nav>
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <button type="button" class="page-link" (click)="setPage(currentPage - 1)">Previous</button>
+        </li>
+        <li class="page-item" *ngFor="let p of pageNumbers" [class.active]="p === currentPage">
+          <button type="button" class="page-link" (click)="setPage(p)">{{ p }}</button>
+        </li>
+        <li class="page-item" [class.disabled]="currentPage === totalPages">
+          <button type="button" class="page-link" (click)="setPage(currentPage + 1)">Next</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
 </div>

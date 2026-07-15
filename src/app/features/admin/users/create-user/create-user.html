@@ -1,125 +1,116 @@
-<h2 class="mb-4">
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-8">
+    <div class="premium-card p-4">
+      <div class="d-flex align-items-center gap-2 mb-4 border-bottom pb-3">
+        <a class="btn btn-sm btn-light border" routerLink="/admin/users">
+          <i class="bi bi-arrow-left"></i>
+        </a>
+        <div>
+          <h2 class="page-title mb-1">Create User</h2>
+          <p class="text-muted small mb-0">Fill in details to set up a new system user account.</p>
+        </div>
+      </div>
 
-    Create User
+      <form [formGroup]="userForm" (ngSubmit)="createUser()">
+        <div class="row">
+          <!-- First Name -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label small fw-semibold text-muted">First Name</label>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="First name"
+              formControlName="firstName"
+            />
+            <div *ngIf="userForm.get('firstName')?.touched && userForm.get('firstName')?.invalid" class="text-danger small mt-1">
+              First name is required.
+            </div>
+          </div>
 
-</h2>
+          <!-- Last Name -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label small fw-semibold text-muted">Last Name</label>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Last name"
+              formControlName="lastName"
+            />
+            <div *ngIf="userForm.get('lastName')?.touched && userForm.get('lastName')?.invalid" class="text-danger small mt-1">
+              Last name is required.
+            </div>
+          </div>
 
-<form
-    [formGroup]="userForm"
-    (ngSubmit)="createUser()">
+          <!-- Email Address -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label small fw-semibold text-muted">Email Address</label>
+            <input
+              type="email"
+              class="form-control"
+              placeholder="user@company.com"
+              formControlName="email"
+            />
+            <div *ngIf="userForm.get('email')?.touched && userForm.get('email')?.invalid" class="text-danger small mt-1">
+              Please enter a valid email address.
+            </div>
+          </div>
 
-    <div class="mb-3">
+          <!-- Password -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label small fw-semibold text-muted">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              placeholder="••••••••"
+              formControlName="password"
+            />
+            <div *ngIf="userForm.get('password')?.touched && userForm.get('password')?.invalid" class="text-danger small mt-1">
+              Password is required (min 6 characters).
+            </div>
+          </div>
 
-        <label class="form-label">
+          <!-- System Role Dropdown -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label small fw-semibold text-muted">System Role</label>
+            <select class="form-select text-on-surface" formControlName="role">
+              <option value="Employee">Employee</option>
+              <option value="Manager">Manager</option>
+              <option value="Admin">Admin</option>
+            </select>
+            <div *ngIf="userForm.get('role')?.touched && userForm.get('role')?.invalid" class="text-danger small mt-1">
+              System role selection is required.
+            </div>
+          </div>
 
-            First Name
+          <!-- Region Dropdown -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label small fw-semibold text-muted">Region</label>
+            <select class="form-select text-on-surface" formControlName="region">
+              <option value="" disabled selected>Select Region...</option>
+              <option value="North">North</option>
+              <option value="South">South</option>
+              <option value="East">East</option>
+              <option value="West">West</option>
+              <option value="International">International</option>
+            </select>
+            <div *ngIf="userForm.get('region')?.touched && userForm.get('region')?.invalid" class="text-danger small mt-1">
+              Region assignment is required.
+            </div>
+          </div>
+        </div>
 
-        </label>
-
-        <input
-            class="form-control"
-            formControlName="firstName">
-
+        <div class="d-flex justify-content-end gap-2 border-top pt-3 mt-3">
+          <a class="btn btn-outline-secondary py-2 px-4" routerLink="/admin/users">Cancel</a>
+          <button 
+            type="submit" 
+            class="btn btn-primary py-2 px-5 fw-semibold d-flex align-items-center gap-2"
+            [disabled]="isLoading"
+          >
+            <span *ngIf="isLoading" class="spinner-inline me-1"></span>
+            <span>{{ isLoading ? 'Creating User...' : 'Create User' }}</span>
+          </button>
+        </div>
+      </form>
     </div>
-
-    <div class="mb-3">
-
-        <label class="form-label">
-
-            Last Name
-
-        </label>
-
-        <input
-            class="form-control"
-            formControlName="lastName">
-
-    </div>
-
-    <div class="mb-3">
-
-        <label class="form-label">
-
-            Email
-
-        </label>
-
-        <input
-            class="form-control"
-            type="email"
-            formControlName="email">
-
-    </div>
-
-    <div class="mb-3">
-
-        <label class="form-label">
-
-            Password
-
-        </label>
-
-        <input
-            class="form-control"
-            type="password"
-            formControlName="password">
-
-    </div>
-
-    <div class="mb-3">
-
-        <label class="form-label">
-
-            Role
-
-        </label>
-
-        <select
-            class="form-select"
-            formControlName="role">
-
-            <option value="Employee">
-
-                Employee
-
-            </option>
-
-            <option value="Manager">
-
-                Manager
-
-            </option>
-
-            <option value="Admin">
-
-                Admin
-
-            </option>
-
-        </select>
-
-    </div>
-
-    <div class="mb-3">
-
-        <label class="form-label">
-
-            Region
-
-        </label>
-
-        <input
-            class="form-control"
-            formControlName="region">
-
-    </div>
-
-    <button
-        class="btn btn-success"
-        type="submit">
-
-        Create User
-
-    </button>
-
-</form>
+  </div>
+</div>

@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
 
@@ -8,6 +8,7 @@ import { environment } from '../../../environments/environment';
 import { ManagerLead } from '../../shared/models/leads/manager-lead.model';
 import { RejectLeadRequest } from '../../shared/models/leads/reject-lead-request.model';
 import { RequestedModificationRequest } from '../../shared/models/leads/requested-modification-request.model';
+import { PagedResult } from '../../shared/models/pagination/paged-result.model';
 
 @Injectable({
     providedIn: 'root'
@@ -19,13 +20,15 @@ export class ManagerLeadService {
     private apiUrl =
 `${environment.apiUrl}/manager`;
 
-    getAssignedLeads()
-        : Observable<ManagerLead[]> {
+    getAssignedLeads(pageNumber: number = 1, pageSize: number = 5): Observable<PagedResult<ManagerLead>> {
+        let params = new HttpParams()
+            .set('pageNumber', pageNumber.toString())
+            .set('pageSize', pageSize.toString());
 
-        return this.http.get<ManagerLead[]>(
-            `${this.apiUrl}/leads`
+        return this.http.get<PagedResult<ManagerLead>>(
+            `${this.apiUrl}/leads`,
+            { params }
         );
-
     }
     getLeadById(
     id:number

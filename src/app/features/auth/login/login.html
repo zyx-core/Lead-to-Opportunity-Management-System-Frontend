@@ -1,57 +1,150 @@
-<div class="container mt-5">
-
-  <div class="row justify-content-center">
-
-    <div class="col-md-5">
-
-      <div class="card shadow">
-
-        <div class="card-body">
-
-          <h3 class="text-center mb-4">
-            Lead To Opportunity
-          </h3>
-
-          <form [formGroup]="loginForm">
-
-            <div class="mb-3">
-
-              <label>Email</label>
-
-              <input
-                type="email"
-                class="form-control"
-                formControlName="email">
-
-            </div>
-
-            <div class="mb-3">
-
-              <label>Password</label>
-
-              <input
-                type="password"
-                class="form-control"
-                formControlName="password">
-
-            </div>
-
-            <button
-              class="btn btn-primary w-100"
-              (click)="login()">
-
-              Login
-
-            </button>
-
-          </form>
-
-        </div>
-
-      </div>
-
+<div class="container-fluid vh-100 p-0 m-0" style="background-color: var(--off-white);">
+  <div class="row g-0 h-100">
+    <!-- Left Side: Illustration -->
+    <div class="col-lg-6 d-none d-lg-block position-relative bg-dark" style="overflow: hidden;">
+      <div 
+        class="position-absolute top-0 start-0 w-100 h-100" 
+        style="
+          background-image: url('images/login_bg.png'); 
+          background-size: cover; 
+          background-position: center;
+          background-repeat: no-repeat;
+        "
+      ></div>
+      <!-- Add a subtle dark overlay to ensure the image sits well -->
+      <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(15, 23, 42, 0.2);"></div>
     </div>
 
+    <!-- Right Side: Login Form -->
+    <div class="col-12 col-lg-6 d-flex justify-content-center align-items-center position-relative">
+      <div class="w-100" style="max-width: 450px; padding: 2rem;">
+        
+        <div class="text-center text-lg-start mb-5">
+          <h2 class="fw-bold tracking-tight mb-2" style="color: var(--darkest-navy); font-size: 2rem;">
+            Welcome Back
+          </h2>
+          <p class="text-muted" style="color: var(--muted-blue-gray); font-size: 1.1rem;">
+            Sign in to the Lead-to-Opportunity Management System
+          </p>
+        </div>
+
+        <!-- Wrong Credentials / API failure alert banner -->
+        <div *ngIf="errorMessage" class="alert alert-danger py-3 px-3 mb-4 small border-start border-4 border-danger rounded-3 d-flex align-items-center" style="background-color: rgba(15, 23, 42, 0.05) !important;">
+          <i class="bi bi-exclamation-octagon-fill me-2 fs-5" style="color: var(--darkest-navy);"></i>
+          <span class="fw-medium" style="color: var(--darkest-navy);">{{ errorMessage }}</span>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="login()" class="mb-4">
+          <!-- Email Input -->
+          <div class="mb-4">
+            <label class="form-label small fw-bold" style="color: var(--darkest-navy); letter-spacing: 0.5px; text-transform: uppercase;">Email Address</label>
+            <div class="input-group shadow-sm">
+              <span class="input-group-text bg-white border-end-0" style="border-color: var(--light-blue-gray); color: var(--muted-blue-gray);">
+                <i class="bi bi-envelope"></i>
+              </span>
+              <input
+                type="email"
+                class="form-control bg-white border-start-0 ps-0 py-2.5"
+                style="border-color: var(--light-blue-gray);"
+                placeholder="name@company.com"
+                formControlName="email"
+              />
+            </div>
+            <div *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.hasError('required')" class="small mt-1 fw-medium" style="color: var(--darkest-navy);">
+              Email address is required.
+            </div>
+            <div *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.hasError('email')" class="small mt-1 fw-medium" style="color: var(--darkest-navy);">
+              Please enter a valid email address.
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div class="mb-5">
+            <label class="form-label small fw-bold" style="color: var(--darkest-navy); letter-spacing: 0.5px; text-transform: uppercase;">Password</label>
+            <div class="input-group shadow-sm">
+              <span class="input-group-text bg-white border-end-0" style="border-color: var(--light-blue-gray); color: var(--muted-blue-gray);">
+                <i class="bi bi-lock"></i>
+              </span>
+              <input
+                type="password"
+                class="form-control bg-white border-start-0 ps-0 py-2.5"
+                style="border-color: var(--light-blue-gray);"
+                placeholder="••••••••"
+                formControlName="password"
+              />
+            </div>
+            <div *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')" class="small mt-1 fw-medium" style="color: var(--darkest-navy);">
+              Password is required.
+            </div>
+            <div *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.hasError('minlength')" class="small mt-1 fw-medium" style="color: var(--darkest-navy);">
+              Password must be at least 6 characters.
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="btn w-100 py-3 fw-bold d-flex justify-content-center align-items-center gap-2 shadow-sm"
+            style="background-color: var(--deep-navy); color: var(--off-white); font-size: 1.1rem; border-radius: 0.5rem; transition: background-color 0.2s ease;"
+            [disabled]="isLoading"
+            onmouseover="this.style.backgroundColor='var(--darkest-navy)';"
+            onmouseout="this.style.backgroundColor='var(--deep-navy)';"
+          >
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            <span>{{ isLoading ? 'Signing In...' : 'Sign In' }}</span>
+            <i *ngIf="!isLoading" class="bi bi-arrow-right"></i>
+          </button>
+
+          <!-- Register Link -->
+          <div class="text-center mt-4">
+            <p class="small" style="color: var(--muted-blue-gray);">
+              Don't have an account? 
+              <a routerLink="/register" class="fw-bold" style="color: var(--deep-navy); text-decoration: none; cursor: pointer;">Sign up here</a>
+            </p>
+          </div>
+        </form>
+        
+        <div class="text-center small mt-4" style="color: var(--muted-blue-gray);">
+          <p class="mb-0">&copy; 2026 Lead-to-Opportunity Platform. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
   </div>
 
+  <!-- Toast Notification Overlay rendered on Login screen -->
+  <div class="toast-container position-absolute top-0 end-0 p-3" style="z-index: 9999;">
+    <div 
+      *ngFor="let toast of (toasts$ | async)" 
+      class="toast show align-items-center border-0 mb-2 shadow-sm rounded-3" 
+      [ngClass]="{
+        'bg-success-subtle text-success border-start border-4 border-success': toast.type === 'success',
+        'bg-danger-subtle text-danger border-start border-4 border-danger': toast.type === 'error',
+        'bg-warning-subtle text-warning border-start border-4 border-warning': toast.type === 'warning',
+        'bg-info-subtle text-info border-start border-4 border-info': toast.type === 'info'
+      }"
+      role="alert" 
+      aria-live="assertive" 
+      aria-atomic="true"
+      style="display: flex; min-width: 280px;"
+    >
+      <div class="d-flex w-100 p-3 align-items-center">
+        <div class="toast-body flex-grow-1 fw-semibold small">
+          <i class="bi me-2" [ngClass]="{
+            'bi-check-circle-fill': toast.type === 'success',
+            'bi-exclamation-octagon-fill': toast.type === 'error',
+            'bi-exclamation-triangle-fill': toast.type === 'warning',
+            'bi-info-circle-fill': toast.type === 'info'
+          }"></i>
+          {{ toast.message }}
+        </div>
+        <button 
+          type="button" 
+          class="btn-close ms-auto text-reset small" 
+          (click)="toastService.remove(toast.id)"
+          aria-label="Close"
+          style="font-size: 0.75rem;"
+        ></button>
+      </div>
+    </div>
+  </div>
 </div>

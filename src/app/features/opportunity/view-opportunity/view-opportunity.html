@@ -1,125 +1,118 @@
-<h2 class="mb-4">
+<div *ngIf="isloading" class="d-flex justify-content-center align-items-center vh-100">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-3">Loading leads...</p>
+</div>
 
-    Opportunity Details
+<div class="row justify-content-center" *ngIf="opportunity">
+  <div class="col-12 col-lg-8">
+    <div class="premium-card p-4">
+      <!-- Header -->
+      <div class="d-flex align-items-center gap-2 mb-4 border-bottom pb-3">
+        <a class="btn btn-sm btn-light border" routerLink="/manager/opportunities">
+          <i class="bi bi-arrow-left"></i>
+        </a>
+        <div>
+          <h2 class="page-title mb-1">Opportunity Details</h2>
+          <p class="text-muted small mb-0">Monitor ongoing opportunity progression, close deals, or view history.</p>
+        </div>
+      </div>
+<div *ngIf="!isloading">
+      <!-- Details Table -->
+      <div class="table-responsive mb-4">
+        <table class="table-modern border">
+          <tbody>
+            <tr>
+              <td class="text-muted small fw-semibold" style="width: 35%;">Company Name</td>
+              <td class="fw-bold text-primary">{{ opportunity.companyName }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Lead ID Reference</td>
+              <td class="fw-medium">#{{ opportunity.leadId }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Current Pipeline Stage</td>
+              <td>
+                <span class="badge bg-primary-subtle text-primary fw-semibold px-2.5 py-1" style="font-size: 0.75rem; text-transform: uppercase;">
+                  {{ opportunity.stage }}
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Estimated Value (INR)</td>
+              <td class="fw-bold">{{ opportunity.estimatedValue | currency:'INR':'symbol':'1.0-0' }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Expected Closure Date</td>
+              <td class="text-muted">{{ opportunity.expectedClosureDate | date:'mediumDate' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-</h2>
+      <div class="row g-4 mt-2">
+        <!-- Update Stage Panel -->
+        <div class="col-12 col-md-6 border-end">
+          <h5 class="section-heading mb-3" style="font-size: 0.95rem;"><i class="bi bi-arrow-left-right me-2 text-primary"></i>Update Stage</h5>
+          <form [formGroup]="stageForm" (ngSubmit)="updateStage()">
+            <div class="mb-3">
+              <select class="form-select text-on-surface" formControlName="stage">
+                <option value="Qualification">Qualification</option>
+                <option value="Proposal">Proposal</option>
+                <option value="Negotiation">Negotiation</option>
+              </select>
+            </div>
+            <button 
+              type="submit" 
+              class="btn btn-primary btn-sm w-100 py-2"
+              [disabled]="isLoading"
+            >
+              <span *ngIf="isLoading" class="spinner-inline me-1"></span>
+              <span>Update Stage</span>
+            </button>
+          </form>
+        </div>
 
-<div *ngIf="opportunity">
-
-    <table class="table table-bordered">
-
-        <tr>
-
-            <th>Company</th>
-
-            <td>{{ opportunity.companyName }}</td>
-
-        </tr>
-
-        <tr>
-
-            <th>Lead Id</th>
-
-            <td>{{ opportunity.leadId }}</td>
-
-        </tr>
-
-        <tr>
-
-            <th>Stage</th>
-
-            <td>{{ opportunity.stage }}</td>
-
-        </tr>
-
-        <tr>
-
-            <th>Estimated Value</th>
-
-            <td>{{ opportunity.estimatedValue | currency:'INR' }}</td>
-
-        </tr>
-
-        <tr>
-
-            <th>Expected Closure</th>
-
-            <td>{{ opportunity.expectedClosureDate | date:'mediumDate' }}</td>
-
-        </tr>
-
-    </table>
-
-</div><hr>
-
-<h4>Update Stage</h4>
-
-<form
-    [formGroup]="stageForm"
-    (ngSubmit)="updateStage()">
-
-    <div class="mb-3">
-
-        <select
-            class="form-select"
-            formControlName="stage">
-
-            <option value="Qualification">
-                Qualification
-            </option>
-
-            <option value="Proposal">
-                Proposal
-            </option>
-
-            <option value="Negotiation">
-                Negotiation
-            </option>
-
-        </select>
-
+        <!-- Close Opportunity Panel -->
+        <div class="col-12 col-md-6">
+          <h5 class="section-heading mb-3" style="font-size: 0.95rem;"><i class="bi bi-shield-check me-2 text-success"></i>Close Deal</h5>
+          <p class="text-muted small">Update status once negotiations conclude.</p>
+          <div class="d-flex flex-column gap-2 mt-3">
+            <button 
+              class="btn btn-success py-2 w-100 fw-semibold d-flex align-items-center justify-content-center gap-2"
+              (click)="markWon()"
+              [disabled]="isLoading"
+            >
+              <i class="bi bi-emoji-smile-fill"></i>
+              <span>Mark as Won</span>
+            </button>
+            <button 
+              class="btn btn-outline-danger py-2 w-100 fw-semibold d-flex align-items-center justify-content-center gap-2"
+              (click)="markLost()"
+              [disabled]="isLoading"
+            >
+              <i class="bi bi-emoji-frown-fill"></i>
+              <span>Mark as Lost</span>
+            </button>
+          </div>
+        </div>
+      </div>
+</div>
+      <!-- Footer Audit Link -->
+      <div class="border-top pt-3 mt-4 text-center">
+        <a 
+          class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-2"
+          [routerLink]="['/audit', 'Opportunity', opportunity.id]"
+        >
+          <i class="bi bi-clock-history"></i>
+          <span>View Audit History & Activity Log</span>
+        </a>
+      </div>
     </div>
+  </div>
+</div>
 
-    <button
-        class="btn btn-primary"
-        type="submit">
-
-        Update Stage
-
-    </button>
-
-</form><hr>
-
-<h4>Close Opportunity</h4>
-
-<div class="mt-3">
-
-    <button
-        class="btn btn-success me-2"
-        (click)="markWon()">
-
-        Mark as Won
-
-    </button>
-
-    <button
-        class="btn btn-danger"
-        (click)="markLost()">
-
-        Mark as Lost
-
-    </button>
-
-</div><hr>
-
-<a
-    class="btn btn-dark"
-    [routerLink]="[
-        '/audit',
-        'Opportunity',
-        opportunity!.id
-    ]">
-
-    View Audit History
-
-</a>
+<div *ngIf="!opportunity" class="container mt-5">
+  <div class="alert alert-warning text-center">
+    <i class="bi bi-exclamation-circle me-1"></i>Opportunity details not found.
+  </div>
+</div>
