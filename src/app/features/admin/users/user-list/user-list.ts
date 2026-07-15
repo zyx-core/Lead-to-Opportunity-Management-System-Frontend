@@ -29,8 +29,9 @@ export class UserListComponent implements OnInit {
   ngOnInit(): void {
     this.loadUsers();
   }
-
+isloading = false;
   loadUsers(): void {
+    this.isloading = true;
     this.adminService.getUsers(this.currentPage, this.pageSize).subscribe({
       next: (data) => {
         this.pagedUsers = data.items;
@@ -40,8 +41,10 @@ export class UserListComponent implements OnInit {
       },
       error: (err) => {
         console.error(err);
+        this.isloading= false;
       }
     });
+    this.isloading = false;
   }
 
   setPage(page: number): void {

@@ -35,8 +35,9 @@ export class AuditLogComponent implements OnInit {
     this.entityId = Number(this.route.snapshot.paramMap.get('entityId'));
     this.loadAuditLogs();
   }
-
+isloading = false;
   loadAuditLogs(): void {
+    this.isloading = true;
     this.auditService.getAuditLogs(this.entityType, this.entityId).subscribe({
       next: (data) => {
         this.allLogs = data;
@@ -45,8 +46,10 @@ export class AuditLogComponent implements OnInit {
       },
       error: (err) => {
         console.error(err);
+        this.isloading=false;
       }
     });
+    this.isloading=false;
   }
 
   updatePagedLogs(): void {

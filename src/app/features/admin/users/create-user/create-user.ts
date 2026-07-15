@@ -35,6 +35,8 @@ export class CreateUserComponent {
     });
 
     createUser(): void {
+
+      
         if (this.userForm.invalid) {
             this.userForm.markAllAsTouched();
             this.toastService.warning('Please fill in all required fields correctly');

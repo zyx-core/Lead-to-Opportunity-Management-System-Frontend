@@ -1,3 +1,9 @@
+<div *ngIf="isLoading" class="d-flex justify-content-center align-items-center vh-100">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-3">Loading dashboard...</p>
+</div>
+
+
 <div class="row justify-content-center">
   <div class="col-12 col-lg-8">
     <div class="premium-card p-4">
@@ -10,7 +16,7 @@
           <p class="text-muted small mb-0">Modify the details and configuration of this system user account.</p>
         </div>
       </div>
-
+<div *ngIf="!isLoading">
       <form [formGroup]="userForm" (ngSubmit)="updateUser()">
         <div class="row">
           <!-- First Name -->
@@ -97,6 +103,7 @@
           </button>
         </div>
       </form>
+      </div>
     </div>
   </div>
 </div>

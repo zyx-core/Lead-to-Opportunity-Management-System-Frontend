@@ -41,6 +41,7 @@ export class EditUserComponent implements OnInit {
     }
 
     loadUser(): void {
+        this.isLoading=true;
         this.adminService.getUserById(this.userId).subscribe({
             next: data => {
                 this.userForm.patchValue(data);
@@ -48,8 +49,10 @@ export class EditUserComponent implements OnInit {
             error: err => {
                 console.error(err);
                 this.toastService.error('Failed to load user account details');
+                this.isLoading=false;
             }
         });
+        this.isLoading=false;
     }
 
     updateUser(): void {

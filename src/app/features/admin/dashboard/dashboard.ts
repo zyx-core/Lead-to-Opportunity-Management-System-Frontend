@@ -29,6 +29,7 @@ export class AdminDashboardComponent implements OnInit {
     totalCount = 0;
     totalPages = 1;
     pageNumbers: number[] = [];
+    isloading = false;
 
     ngOnInit(): void {
         this.loadPipeline();
@@ -36,6 +37,7 @@ export class AdminDashboardComponent implements OnInit {
     }
 
     loadPipeline(): void {
+        this.isloading=true;
         this.adminService
             .getPipeline(this.currentPage, this.pageSize)
             .subscribe({
@@ -47,8 +49,10 @@ export class AdminDashboardComponent implements OnInit {
                 },
                 error: err => {
                     console.error(err);
+                    this.isloading = false;
                 }
             });
+            this.isloading=false;
     }
 
     setPage(page: number): void {
@@ -64,6 +68,7 @@ export class AdminDashboardComponent implements OnInit {
     }
 
     loadWorkload(): void {
+        this.isloading = true;
 
         this.adminService
             .getManagerWorkload()
@@ -76,12 +81,14 @@ export class AdminDashboardComponent implements OnInit {
                 },
 
                 error: err => {
+                    this.isloading = false;
 
                     console.error(err);
 
                 }
 
             });
+            this.isloading = false;
 
     }
 

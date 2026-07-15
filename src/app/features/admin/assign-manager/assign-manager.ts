@@ -35,7 +35,7 @@ export class AssignManagerComponent implements OnInit {
 
      
 
-   
+   isloading = false;
 
     leadId!: number;
 
@@ -55,6 +55,7 @@ export class AssignManagerComponent implements OnInit {
     totalCount = 0;
     totalPages = 1;
     pageNumbers: number[] = [];
+  
 
     ngOnInit(): void {
 
@@ -64,7 +65,10 @@ export class AssignManagerComponent implements OnInit {
 
     }
 
+    
+
     loadManagers(): void {
+        this.isloading= true;
 
         this.userService
             .getManagers()
@@ -77,16 +81,19 @@ export class AssignManagerComponent implements OnInit {
                 },
 
                 error: err => {
+                    this.isloading = false;
 
                     console.error(err);
 
                 }
 
-            });
+            }); 
+            this.isloading = false;
 
     }
 
      loadPipeline(): void {
+        this.isloading = true;
         this.adminService
             .getPipeline(this.currentPage, this.pageSize)
             .subscribe({
@@ -98,8 +105,10 @@ export class AssignManagerComponent implements OnInit {
                 },
                 error: err => {
                     console.error(err);
+                    this.isloading =false;
                 }
             });
+            this.isloading = false;
         }
     assignManager(): void {
 
