@@ -1,59 +1,55 @@
-# LeadToOpportunityUI
+# Lead To Opportunity Management
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+A comprehensive web application designed to manage the lifecycle of leads converting into opportunities. The system features a modern, responsive Angular frontend coupled with a robust .NET 10 backend API.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🏗️ Architecture & Technologies
 
+- **Frontend:** Angular v21, Bootstrap 5
+- **Backend:** .NET 10 (ASP.NET Core Web API, Entity Framework Core)
+- **Database:** MySQL
+- **Containerization:** Docker & Docker Compose
+
+---
+
+## 🐳 Docker Compose (Recommended)
+
+The easiest way to build and run the entire application (frontend + backend) in an isolated environment is using Docker Compose.
+
+1. Make sure [Docker Desktop](https://www.docker.com/products/docker-desktop) is running.
+2. From the root directory of the project (`CapStoneProject`), run:
+   ```bash
+   docker-compose up --build
+   ```
+
+### Docker Services:
+- **Frontend Container:** Runs the Angular app on port `4200`.
+- **Backend Container:** Runs the .NET API on port `5295`.
+
+> **Note:** The backend Docker container is configured to connect to your host machine's MySQL instance using `host.docker.internal`. Ensure your local MySQL server is running and accessible on port `3306` with credentials `root`/`root`.
+## 🎨 Frontend Setup (Angular)
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (Latest LTS recommended)
+
+### Build & Run
+1. Navigate to the UI project directory:
+   ```bash
+   cd LeadToOpportunity.UI
+   ```
+2. Install the necessary NPM packages:
+   ```bash
+   npm install
+   ```
+3. Start the Angular development server:
+   ```bash
+   npm start
+   ```
+   The frontend will be available at `http://localhost:4200`.
+
+### Testing
+Navigate to the UI directory and run:
 ```bash
-ng serve
+npm test
 ```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
