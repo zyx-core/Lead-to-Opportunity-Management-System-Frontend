@@ -27,7 +27,7 @@ export class Login {
   isLoading = false;
   errorMessage: string | null = null;
   toasts$ = this.toastService.toasts$;
-
+  
   loginForm = this.fb.group({
     email: ['', [
       Validators.required,
@@ -42,7 +42,8 @@ export class Login {
   login(): void {
     this.errorMessage = null;
 
-    if (this.loginForm.invalid) {
+    {
+      if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
     }
@@ -74,13 +75,13 @@ export class Login {
             this.toastService.warning('Unknown account permissions role');
             this.router.navigate(['/login']);
         }
-      },
+    },
       error: (err) => {
         this.isLoading = false;
         console.error(err);
-        this.errorMessage = 'Invalid email or password. Please try again.';
+        
         this.toastService.error('Sign in failed. Invalid credentials.');
       }
     });
-  }
+  }}
 }

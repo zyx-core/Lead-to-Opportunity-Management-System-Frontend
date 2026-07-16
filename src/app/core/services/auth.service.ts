@@ -51,6 +51,14 @@ export class AuthService {
     return this.getToken() !== null;
   }
 
+  getDashboardRoute(): string {
+    const role = this.getRole();
+    console.log(role);
+    if(role == 'Admin') return '/admin/dashboard';
+    else if(role == 'Manager') return '/manager/dashboard';
+    return '/employee/dashboard';
+  }
+
  
   private decodeToken(): JwtPayload | null {
     const token = this.getToken();

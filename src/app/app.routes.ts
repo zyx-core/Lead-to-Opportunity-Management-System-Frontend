@@ -25,6 +25,8 @@ import { CreateUserComponent } from './features/admin/users/create-user/create-u
 import { EditUserComponent } from './features/admin/users/edit-user/edit-user';
 import { AuditLogComponent } from './features/audit/audit-log/audit-log';
 import { AssignManagerComponent } from './features/admin/assign-manager/assign-manager';
+import { loginGuardGuard } from './core/guards/login-guard-guard';
+
 
 export const routes: Routes = [
 
@@ -32,10 +34,12 @@ export const routes: Routes = [
     path: '',
     redirectTo: 'login',
     pathMatch: 'full'
+  
   },
   {
     path: 'login',
-    component: Login
+    component: Login,
+   canActivate : [loginGuardGuard]
   },
   {
     path: 'register',

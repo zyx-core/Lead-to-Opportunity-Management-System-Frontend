@@ -63,7 +63,7 @@ export class Register {
         this.isLoading = false;
         console.error(err);
         this.errorMessage = 'Registration failed. The email might already be in use.';
-        this.toastService.error('Registration failed.');
+       // this.toastService.error('Registration failed.');
       }
     });
   }

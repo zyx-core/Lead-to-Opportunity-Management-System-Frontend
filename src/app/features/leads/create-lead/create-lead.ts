@@ -28,6 +28,7 @@ export class CreateLeadComponent {
   private toastService = inject(ToastService);
 
   isloading = false;
+  readonly mobilePattern = '^[0-9]{10}$';
 
   leadForm = this.fb.group(
     {
@@ -35,7 +36,7 @@ export class CreateLeadComponent {
     companyName: ['', Validators.required],
     contactName: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
-    phone: ['', Validators.required],
+    phone: ['', [Validators.required,Validators.pattern(this.mobilePattern)]],
     requirement: ['', Validators.required],
     estimatedValue: [0, [Validators.required, Validators.min(1)]],
     source: ['', Validators.required],

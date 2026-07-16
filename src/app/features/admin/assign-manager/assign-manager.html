@@ -52,7 +52,7 @@
 
                         </option>
 
-                        
+                       
 
                         @for (item of pipeline; track item.leadId) {
                             <td>
@@ -66,10 +66,12 @@
                   {{ item.leadStatus }}
                 </span>
               </td>
+            
  
                         <option [value]="item.leadId">
                             @if (item.leadStatus === 'UnderReview' || item.leadStatus === 'Draft' ) {
-                            {{ item.leadId }} {{ item.companyName  }} }
+                            {{ item.leadId }} {{ item.companyName  }} 
+                        }
                          </option>
   
 
