@@ -114,7 +114,7 @@ export class ViewLead implements OnInit {
       },
       error: (err) => {
         console.error(err);
-        this.toastService.error('Failed to reject lead');
+        this.toastService.error('Failed to reject lead, lead under process');
       }
     });
   }
@@ -130,7 +130,8 @@ export class ViewLead implements OnInit {
     }
 
     this.leadService.requestModification(this.lead.id, {
-      comment: this.modificationForm.value.comment!
+      comment: this.modificationForm.value.comment!,
+      
     }).subscribe({
       next: () => {
         this.toastService.success('Revision requested successfully');

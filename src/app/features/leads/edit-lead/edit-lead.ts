@@ -23,7 +23,7 @@ export class EditLeadComponent implements OnInit {
   private leadService = inject(LeadService);
   private fb = inject(FormBuilder);
   private toastService = inject(ToastService);
-
+readonly mobilePattern = '^[0-9]{10}$';
   private leadId!: number;
   isLoading = false;
 
@@ -31,7 +31,7 @@ export class EditLeadComponent implements OnInit {
     companyName: ['', Validators.required],
     contactName: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
-    phone: ['', Validators.required],
+    phone: ['', [Validators.required,Validators.pattern(this.mobilePattern)]],
     requirement: ['', Validators.required],
     estimatedValue: [0, [Validators.required, Validators.min(1)]],
     source: ['', Validators.required],

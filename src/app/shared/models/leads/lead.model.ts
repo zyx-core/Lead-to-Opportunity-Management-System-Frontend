@@ -20,7 +20,7 @@ export interface Lead {
 
     status: string;
 
-    assignedManagerName?: string;
+    managerId?: number;
 
     managerComment?: string;
 

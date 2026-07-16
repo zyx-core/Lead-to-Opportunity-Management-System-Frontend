@@ -41,6 +41,8 @@ isloading = false;
 
           this.lead = data;
 
+          console.log(this.lead);
+
         },
 
         error: (err) => {

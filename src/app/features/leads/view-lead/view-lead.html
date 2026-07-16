@@ -65,6 +65,7 @@
               <td class="text-muted small fw-semibold">Estimated Value</td>
               <td class="fw-semibold">{{ lead.estimatedValue | currency:'INR':'symbol':'1.0-0' }}</td>
             </tr>
+           
             <tr>
               <td class="text-muted small fw-semibold">Lead Source</td>
               <td>{{ lead.source }}</td>
@@ -72,6 +73,10 @@
             <tr>
               <td class="text-muted small fw-semibold">Region</td>
               <td>{{ lead.region }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Assigned Manager</td>
+              <td>{{ lead.managerId }}</td>
             </tr>
             <tr>
               <td class="text-muted small fw-semibold">Status</td>
@@ -101,7 +106,7 @@
           [routerLink]="['/employee/leads/submit', lead.id]"
         >
           <i class="bi bi-check-circle-fill"></i>
-          <span>Mark as Addressed & Resubmit</span>
+          <span><td> Submit to manager {{ lead.managerId }}</td></span>
         </a>
 
         <!-- View My Opportunities (if converted) -->

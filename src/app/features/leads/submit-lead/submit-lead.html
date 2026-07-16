@@ -4,7 +4,6 @@
 </div>
 <h2>Submit Lead</h2>
 
-
 <div *ngIf="!isloading">
 <form
     [formGroup]="managerForm"
@@ -18,6 +17,8 @@
 
         </label>
 
+
+        
         <select
             class="form-select"
             formControlName="managerId">
@@ -33,12 +34,12 @@
                 *ngFor="let manager of managers"
                 [value]="manager.id">
 
-                {{ manager.fullName }}
+                {{ manager.id }} - {{ manager.fullName }}
 
             </option>
 
         </select>
-
+      
     </div>
 
     <button
